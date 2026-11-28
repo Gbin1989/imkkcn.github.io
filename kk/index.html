@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KuDog xy · 项目索引</title>
-<meta name="description" content="KuDog xy 的项目索引：服务器监控、Cloudflare 优选 IP、视频解析、影视短剧、电视直播、全网热榜、二维码与智算工具，十六个入口一屏直达。">
-<meta name="keywords" content="KuDog xy,项目索引,导航,服务器监控,网盘,优选IP,Proxy IP,TTS,视频解析,短剧,直播,二维码,计算器">
+<meta name="description" content="KuDog xy 的项目索引：服务器监控、网页检测、Cloudflare 优选 IP、视频解析、影视短剧、电视直播、全网热榜、二维码与智算工具，十六个入口一屏直达。">
+<meta name="keywords" content="KuDog xy,项目索引,导航,服务器监控,优选IP,Proxy IP,视频解析,短剧,直播,二维码,计算器">
 <meta name="author" content="KuDog xy">
 <meta name="theme-color" content="#0a0c10">
 <meta name="color-scheme" content="dark">
@@ -17,13 +17,13 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KuDog xy">
 <meta property="og:title" content="KuDog xy · 项目索引">
-<meta property="og:description" content="监控、存储、解析、影视、直播、热榜、二维码、计算器 —— 十六个自建入口，一屏直达。">
+<meta property="og:description" content="监控、解析、影视、直播、热榜、二维码、计算器 —— 十六个自建入口，一屏直达。">
 <meta property="og:url" content="https://xy.148668.xyz/">
 <meta property="og:image" content="https://xy.148668.xyz/images/favicon.png">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="KuDog xy · 项目索引">
-<meta name="twitter:description" content="十九个自建项目入口，一屏直达。">
+<meta name="twitter:description" content="十六个自建项目入口，一屏直达。">
 
 <script type="application/ld+json">
 {
@@ -370,13 +370,13 @@ p{margin:0}
         <span class="brand-sub">Project Index</span>
       </span>
     </a>
-    <div class="top-meta"><i class="pulse-dot" aria-hidden="true"></i><span id="topCount">19 个入口</span></div>
+    <div class="top-meta"><i class="pulse-dot" aria-hidden="true"></i><span id="topCount">16 个入口</span></div>
   </header>
 
   <section class="head">
     <span class="eyebrow">Self-hosted Projects</span>
     <h1>所有入口，一屏之内。</h1>
-    <p>十九个自建项目：监控、存储、解析、影视、直播、热榜与计算工具。自动轮播，也可以直接拖。</p>
+    <p>十六个自建项目：监控、检测、网络优选、解析、影视、直播、热榜与计算工具。自动轮播，也可以直接拖。</p>
   </section>
 
   <section class="deck" id="deck" role="region" aria-roledescription="轮播" aria-label="项目入口轮播">
@@ -391,7 +391,7 @@ p{margin:0}
         <div class="counter" aria-live="polite">
           <span class="now" id="idxNow">01</span>
           <span class="sep">/</span>
-          <span class="all" id="idxAll">19</span>
+          <span class="all" id="idxAll">16</span>
         </div>
         <div class="hint" id="hintText">用 <kbd>←</kbd><kbd>→</kbd> 切换 · 拖动松手即翻页</div>
       </div>
@@ -542,7 +542,7 @@ function cardHTML(p, i){
              onerror="this.remove()">` : '';
   const when = p.when ? `<span class="when">${p.when}</span>` : '';
   return `
-      <article class="card" aria-labelledby="t${i}">
+      <article class="card" data-href="${p.href}" aria-labelledby="t${i}">
         <div class="media${p.img ? '' : ' no-img'}">
           <div class="art" aria-hidden="true">
             <span class="art-ico">${ICONS[p.icon] || ''}</span>
@@ -627,8 +627,10 @@ addEventListener('resize', () => {
   rsTimer = setTimeout(() => { measure(); apply(-index * vw, false); }, 140);
 });
 
-/* OPTIMIZED: 拖动跟手 —— 位移 1:1 跟随指针，到首尾加阻尼，松手按距离/速度翻页 */
-let dragging = false, moved = false, startX = 0, startY = 0, lastX = 0, lastT = 0, vel = 0;
+/* OPTIMIZED: 拖动跟手 —— 不用 setPointerCapture（它会把后续 click 改派到容器，卡片按钮就点不开了）；
+   改为在 window 上监听 move / up，只有真的拖动过才拦截点击 */
+let dragging = false, dragged = false, suppressClick = false;
+let startX = 0, startY = 0, lastX = 0, lastT = 0, vel = 0;
 
 function rubber(dx){
   if (index === 0 && dx > 0) return dx * 0.35;
@@ -639,21 +641,20 @@ function rubber(dx){
 viewport.addEventListener('pointerdown', e => {
   if (e.pointerType === 'mouse' && e.button !== 0) return;
   measure();
-  dragging = true; moved = false;
+  dragging = true; dragged = false;
   startX = lastX = e.clientX; startY = e.clientY;
   lastT = performance.now(); vel = 0;
-  viewport.classList.add('is-dragging');
   holdOn();
-  viewport.setPointerCapture(e.pointerId);
 });
 
-viewport.addEventListener('pointermove', e => {
+addEventListener('pointermove', e => {
   if (!dragging) return;
   const dx = e.clientX - startX;
   const dy = e.clientY - startY;
-  if (!moved){
-    if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
-    moved = true;
+  if (!dragged){
+    if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+    dragged = true;
+    viewport.classList.add('is-dragging');
   }
   const now = performance.now();
   if (now - lastT > 0) vel = (e.clientX - lastX) / (now - lastT);
@@ -665,23 +666,29 @@ function endDrag(e){
   if (!dragging) return;
   dragging = false;
   viewport.classList.remove('is-dragging');
+  if (!dragged){ holdOff(1200); return; }      // 只是点击，不动轨道
+  suppressClick = true;
+  setTimeout(() => { suppressClick = false; }, 350);
   const dx = e.clientX - startX;
   let target = index;
-  if (moved){
-    if (dx < -46 || (vel < -0.4 && dx < -16)) target = index + 1;
-    else if (dx > 46 || (vel > 0.4 && dx > 16)) target = index - 1;
-  }
+  if (dx < -46 || (vel < -0.4 && dx < -16)) target = index + 1;
+  else if (dx > 46 || (vel > 0.4 && dx > 16)) target = index - 1;
   if (target < 0 || target >= TOTAL) target = index;
   go(target);
   holdOff(7000);
 }
 
-viewport.addEventListener('pointerup', endDrag);
-viewport.addEventListener('pointercancel', endDrag);
+addEventListener('pointerup', endDrag);
+addEventListener('pointercancel', endDrag);
 
-/* 拖动后不要顺带点开卡片按钮 */
+/* OPTIMIZED: 卡片整区可点 —— 按钮是 <a> 走原生跳转；点在卡片其他位置则打开同一条链接 */
 viewport.addEventListener('click', e => {
-  if (moved && Math.abs(e.clientX - startX) > 8) { e.preventDefault(); e.stopPropagation(); }
+  if (suppressClick) { e.preventDefault(); e.stopPropagation(); return; }
+  const card = e.target.closest('.card');
+  if (!card) return;
+  if (e.target.closest('a')) return;          // 按钮自己会跳，别重复打开
+  const href = card.dataset.href;
+  if (href) window.open(href, '_blank', 'noopener');
 }, true);
 
 /* OPTIMIZED: 自动播放 —— 进页即开始，悬停 / 聚焦 / 拖动时暂停，闲下来再续 */
