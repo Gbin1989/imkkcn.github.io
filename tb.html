@@ -1,1862 +1,1270 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kudog专业ICO图标生成器</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-         
-        body {
-            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c);
-            color: #fff;
-            min-height: 100vh;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-         
-        .header {
-            text-align: center;
-            margin: 10px 0 20px;
-            width: 100%;
-            max-width: 1200px;
-            position: relative;
-        }
-         
-        h1 {
-            font-size: 2.4rem;
-            margin-bottom: 8px;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
-            background: linear-gradient(to right, #ff9966, #ff5e62);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            position: relative;
-            padding-bottom: 10px;
-        }
-         
-        h1:after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 25%;
-            width: 50%;
-            height: 3px;
-            background: linear-gradient(to right, transparent, #4CAF50, transparent);
-            border-radius: 2px;
-        }
-         
-        .version {
-            background: rgba(255,255,255,0.1);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            display: inline-block;
-            margin-bottom: 8px;
-            backdrop-filter: blur(5px);
-        }
-         
-        .subtitle {
-            font-size: 1.05rem;
-            opacity: 0.9;
-            max-width: 600px;
-            margin: 0 auto 15px;
-            line-height: 1.5;
-            background: rgba(0,0,0,0.15);
-            padding: 10px 20px;
-            border-radius: 10px;
-            border-left: 3px solid #4CAF50;
-        }
-         
-        .container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 25px;
-            max-width: 1200px;
-            width: 100%;
-            margin-bottom: 20px;
-        }
-         
-        .panel {
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(12px);
-            border-radius: 15px;
-            padding: 22px;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            flex: 1;
-            min-width: 300px;
-        }
-         
-        .preview-panel {
-            flex: 1;
-            min-width: 300px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-         
-        .panel-title {
-            font-size: 1.3rem;
-            margin-bottom: 15px;
-            padding-bottom: 8px;
-            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-         
-        .panel-title i {
-            color: #4CAF50;
-            font-size: 1.4rem;
-        }
-         
-        .form-group {
-            margin-bottom: 20px;
-        }
-         
-        .form-row {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 15px;
-        }
-         
-        .half-width {
-            flex: 1;
-            min-width: 0;
-        }
-         
-        label {
-            display: block;
-            margin-bottom: 7px;
-            font-weight: 600;
-            font-size: 0.98rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-         
-        label i {
-            color: #4CAF50;
-            width: 20px;
-            text-align: center;
-        }
-         
-        input, select, textarea {
-            width: 100%;
-            padding: 10px;
-            border: none;
-            border-radius: 8px;
-            background: rgba(0, 0, 0, 0.3);
-            color: white;
-            font-size: 0.95rem;
-            outline: none;
-            transition: all 0.3s;
-        }
-         
-        input:focus, select:focus, textarea:focus {
-            background: rgba(0, 0, 0, 0.4);
-            box-shadow: 0 0 0 3px #4CAF50;
-        }
-         
-        textarea {
-            height: 100px; /* 优化高度 */
-            resize: none; /* 禁止调节高度 */
-            line-height: 1.5;
-        }
-         
-        button {
-            background: linear-gradient(to right, #4CAF50, #2E8B57);
-            color: white;
-            padding: 12px 15px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 1rem;
-            font-weight: 600;
-            transition: all 0.3s;
-            margin-top: 8px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-         
-        button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-        }
-         
-        .download-btn {
-            background: linear-gradient(to right, #2196F3, #21CBF3);
-            margin: 8px 0;
-            width: 100%;
-        }
-         
-        .download-btn.ico {
-            background: linear-gradient(to right, #FF5722, #FF9800);
-        }
-         
-        .icon-canvas {
-            width: 256px;
-            height: 256px;
-            border-radius: 18px;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-color: rgba(255, 255, 255, 0.1);
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            position: relative;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-         
-        .text-preview {
-            text-align: center;
-            max-width: 100%;
-            padding: 15px;
-            font-size: 5.2rem;
-            font-weight: bold;
-            color: white;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            line-height: 1.2;
-            position: relative;
-            white-space: pre-wrap;
-            word-wrap: break-word;
-            word-break: break-word;
-        }
-         
-        .tabs {
-            display: flex;
-            margin-bottom: 15px;
-            background: rgba(0, 0, 0, 0.25);
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-        }
-         
-        .tab-btn {
-            flex: 1;
-            padding: 12px;
-            background: transparent;
-            color: rgba(255, 255, 255, 0.7);
-            border: none;
-            cursor: pointer;
-            font-size: 1rem;
-            transition: all 0.3s;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-         
-        .tab-btn.active {
-            background: linear-gradient(to right, #4CAF50, #2E8B57);
-            color: white;
-        }
-         
-        .tab-content {
-            display: none;
-        }
-         
-        .tab-content.active {
-            display: block;
-        }
-         
-        .color-picker-container {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-top: 8px;
-        }
-         
-        .color-preview {
-            width: 36px;
-            height: 36px;
-            border-radius: 8px;
-            border: 2px solid rgba(255, 255, 255, 0.1);
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-         
-        .color-preview:hover {
-            transform: scale(1.05);
-        }
-         
-        .text-input-container {
-            display: flex;
-            gap: 10px;
-        }
-         
-        .text-input-container textarea {
-            flex: 1;
-            margin-bottom: 0;
-        }
-         
-        .style-buttons {
-            display: flex;
-            /* 从垂直布局改为水平布局 */
-            flex-direction: row;
-            gap: 8px;
-        }
-         
-        .text-style-btn {
-            padding: 10px;
-            border: none;
-            background: rgba(0, 0, 0, 0.3);
-            border-radius: 8px;
-            cursor: pointer;
-            color: white;
-            font-weight: 600;
-            transition: all 0.3s;
-            font-size: 0.95rem;
-            /* 调整宽度以适应水平布局 */
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-         
-        .text-style-btn.active {
-            background: linear-gradient(to right, #4CAF50, #2E8B57);
-        }
-         
-        .slider-container {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-top: 5px;
-        }
-         
-        .slider-container span {
-            min-width: 45px;
-            text-align: center;
-            font-size: 0.95rem;
-            background: rgba(0,0,0,0.2);
-            padding: 4px 8px;
-            border-radius: 5px;
-        }
-         
-        input[type="range"] {
-            flex: 1;
-            height: 7px;
-            -webkit-appearance: none;
-            background: rgba(0, 0, 0, 0.3);
-            border-radius: 4px;
-            outline: none;
-        }
-         
-        input[type="range"]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: #4CAF50;
-            cursor: pointer;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
-            border: 2px solid white;
-        }
-         
-        .download-options {
-            width: 100%;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 12px;
-            justify-content: center;
-        }
-         
-        .download-options label {
-            margin-bottom: 15;
-            font-size: 0.95rem;
-            min-width: 100px;
-            text-align: center;
-        }
-         
-        .download-options select {
-            flex: 1;
-            min-width: 120px;
-            padding: 8px;
-            font-size: 0.95rem;
-        }
-         
-        .footer {
-            margin-top: 15px;
-            text-align: center;
-            font-size: 0.85rem;
-            opacity: 0.8;
-            max-width: 1200px;
-            padding: 10px;
-            background: rgba(0,0,0,0.15);
-            border-radius: 8px;
-            width: 100%;
-        }
-         
-        .compatibility-note {
-            background: rgba(0, 128, 0, 0.25);
-            padding: 10px;
-            border-radius: 8px;
-            margin-top: 15px;
-            border: 1px solid rgba(0, 128, 0, 0.4);
-            font-size: 0.9rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-         
-        .success-message {
-            position: fixed;
-            top: 90px;
-            left: 50%;
-            transform: translateX(-50%);
-            padding: 12px 25px;
-            border-radius: 8px;
-            background: #4CAF50;
-            color: white;
-            font-weight: bold;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.35);
-            z-index: 1000;
-            opacity: 0;
-            transition: opacity 0.3s;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 0.95rem;
-        }
-         
-        .success-message.error {
-            background: #f44336;
-        }
-         
-        .format-options {
-            width: 100%;
-            display: flex;
-            gap: 10px;
-            margin-top: 15px;
-        }
-         
-        .format-title {
-            font-size: 1rem;
-            font-weight: 700;
-            margin: 8px 0 5px;
-            text-align: center;
-            color: #4CAF50;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-         
-        .transparent-option {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 0px;
-            font-size: 0.95rem;
-            white-space: nowrap;
-        }
-         
-        .update-log {
-            display: none;
-            background: rgba(0,0,0,0.25);
-            padding: 10px;
-            border-radius: 10px;
-            margin-top: 15px;
-            cursor: pointer;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-         
-        .update-log-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease;
-            padding: 0 10px;
-        }
-         
-        .update-log.expanded .update-log-content {
-            max-height: 400px;
-            padding: 10px;
-        }
-         
-        .update-log h3 {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 5px;
-            font-size: 1.1rem;
-        }
-         
-        .update-log ul {
-            padding-left: 20px;
-            margin-top: 5px;
-        }
-         
-        .update-log li {
-            margin-bottom: 6px;
-            line-height: 1.5;
-        }
-         
-        .center-guides {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 5;
-            display: block;
-        }
-         
-        .center-line {
-            position: absolute;
-            background: rgba(255, 255, 255, 0.2);
-        }
-         
-        .horizontal-line {
-            top: 50%;
-            left: 0;
-            width: 100%;
-            height: 1px;
-            transform: translateY(-50%);
-        }
-         
-        .vertical-line {
-            top: 0;
-            left: 50%;
-            width: 1px;
-            height: 100%;
-            transform: translateX(-50%);
-        }
-         
-        .debug-toggle {
-            position: relative;
-            background: rgba(0,0,0,0.35);
-            color: white;
-            border: none;
-            border-radius: 6px;
-            padding: 6px 12px;
-            font-size: 0.85rem;
-            cursor: pointer;
-            z-index: 10;
-            margin: 12px auto 0;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-         
-        .center-indicator {
-            position: absolute;
-            width: 18px;
-            height: 18px;
-            background: rgba(255, 0, 0, 0.6);
-            border-radius: 50%;
-            z-index: 20;
-            pointer-events: none;
-            display: block;
-            border: 2px solid white;
-            left: calc(50% - 9px);
-            top: calc(50% - 9px);
-        }
-         
-        .center-indicator:after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 4px;
-            height: 4px;
-            background: white;
-            border-radius: 50%;
-            transform: translate(-50%, -50%);
-        }
-         
-        .text-center-highlight {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 15;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-         
-        .text-center-box {
-            width: 90%;
-            height: 90%;
-            border: 2px dashed rgba(76, 175, 80, 0.5);
-            border-radius: 5px;
-            display: block;
-        }
-         
-        .upload-area {
-            border: 2px dashed rgba(255, 255, 255, 0.3);
-            border-radius: 8px;
-            padding: 25px;
-            text-align: center;
-            margin-bottom: 20px;
-            cursor: pointer;
-            transition: all 0.3s;
-            background: rgba(0, 0, 0, 0.1);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            height: 220px;
-        }
-         
-        .upload-area:hover {
-            background: rgba(0, 0, 0, 0.2);
-            border-color: #4CAF50;
-        }
-         
-        .upload-area i {
-            font-size: 2.5rem;
-            margin-bottom: 12px;
-            color: #4CAF50;
-        }
-         
-        .upload-btn {
-            background: linear-gradient(to right, #2196F3, #21CBF3);
-            margin-top: 12px;
-            padding: 8px 15px;
-            font-size: 0.95rem;
-        }
-         
-        .image-preview-container {
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            margin-bottom: 20px;
-            min-height: 120px;
-            max-height: 200px;
-            overflow: hidden;
-            position: relative;
-            border-radius: 8px;
-            background: rgba(0,0,0,0.2);
-            padding: 15px;
-        }
-         
-        #uploadedImage {
-            display: none;
-            max-width: 100%;
-            max-height: 100%;
-            border-radius: 6px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-            object-fit: contain;
-        }
-         
-        .image-controls {
-            display: none;
-            margin-top: 15px;
-        }
-         
-        .image-controls-row {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 15px;
-        }
-         
-        .image-control-group {
-            flex: 1;
-            min-width: 0;
-        }
-         
-        .crop-option1 {
-		    display: none;
-            background: rgba(0,0,0,0.2);
-            padding: 12px;
-            border-radius: 8px;
-            margin-top: 10px;
-        }
-		
-		.crop-option2 {
-            background: rgba(0,0,0,0.2);
-            padding: 12px;
-            border-radius: 8px;
-            margin-top: 10px;
-			margin-bottom: 20px;
-        }
-         
-        .adjustment-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-        }
-         
-        .circle-overlay {
-            position: absolute;
-            border: 2px dashed rgba(255, 255, 255, 0.5);
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 10;
-            box-shadow: 0 0 0 1000px rgba(0, 0, 0, 0.4);
-            display: none;
-        }
-         
-        .preview-image-container {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-         
-        #imagePreview {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-            position: absolute;
-            display: none;
-        }
-         
-        .shape-visual {
-            display: inline-block;
-            width: 20px;
-            height: 20px;
-            margin-left: 8px;
-            border: 2px solid rgba(255,255,255,0.5);
-        }
-         
-        .shape-visual.rounded {
-            border-radius: 5px;
-        }
-         
-        .shape-visual.circle {
-            border-radius: 50%;
-        }
-         
-        .example-text {
-            font-size: 0.85rem;
-            opacity: 0.8;
-            margin-top: 4px;
-            color: #4CAF50;
-            font-style: italic;
-        }
-         
-        .mode-indicator {
-		    display: none;
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            background: rgba(76, 175, 80, 0.3);
-            padding: 3px 8px;
-            border-radius: 4px;
-            font-size: 0.8rem;
-            z-index: 30;
-        }
-         
-        .consistency-fix {
-            position: absolute;
-            bottom: 10px;
-            left: 10px;
-            background: rgba(0, 255, 0, 0.2);
-            color: white;
-            padding: 3px 8px;
-            border-radius: 4px;
-            font-size: 0.75rem;
-            z-index: 30;
-        }
-         
-        .font-adjustment {
-			display: none;
-            background: rgba(0,0,0,0.2);
-            padding: 12px;
-            border-radius: 8px;
-            margin-top: 15px;
-        }
-         
-        .font-adjustment h4 {
-            margin-bottom: 8px;
-            color: #4CAF50;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.98rem;
-        }
-         
-        .win11-fix {
-            background: linear-gradient(135deg, #0078d7, #1e4a7c);
-            color: white;
-            padding: 10px;
-            border-radius: 8px;
-            margin-top: 15px;
-            text-align: center;
-            font-weight: bold;
-            border: 1px solid #4fc3f7;
-        }
-         
-        @media (max-width: 768px) {
-            .container {
-                flex-direction: column;
-            }
-             
-            .controls, .preview {
-                width: 100%;
-            }
-             
-            h1 {
-                font-size: 2rem;
-            }
-             
-            .form-row {
-                flex-direction: column;
-                gap: 10px;
-            }
-             
-            .icon-canvas {
-                width: 200px;
-                height: 200px;
-            }
-             
-            .upload-area {
-                height: 150px;
-                padding: 15px;
-            }
-            
-            .format-options {
-                flex-direction: column;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Kudog · ICO 图标工坊</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2357a6ff'/%3E%3Cstop offset='1' stop-color='%2300e5ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='16' y='16' width='32' height='32' rx='8' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<meta name="description" content="本地运行的图标生成器：文字 / 图片转图标，一键导出多尺寸 ICO、PNG 与站点图标包。">
+<style id="design-tokens">
+:root{
+  --bg:#0b0f14; --bg-2:#0e131a;
+  --panel:rgba(255,255,255,.055); --panel-2:rgba(255,255,255,.03);
+  --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.16);
+  --text:#f2f6fc; --muted:#9aa7b8; --dim:#6d7a8c;
+  --accent:#57a6ff; --accent-2:#00e5ff; --ok:#5fe0a8; --danger:#ff7d8a;
+  --radius:16px; --r-card:12px; --r-btn:12px; --r-chip:999px;
+  --ease:cubic-bezier(.25,.8,.25,1); --dur:180ms;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+*{ box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+html,body{ background:var(--bg); color:var(--text); font-family:var(--font); }
+body{ min-height:100dvh; padding:0 0 calc(24px + env(safe-area-inset-bottom)); }
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(120% 70% at 50% -12%, rgba(87,166,255,.13), transparent 62%),
+    radial-gradient(70% 50% at 100% 10%, rgba(0,229,255,.07), transparent 60%),
+    var(--bg);
+}
+::selection{ background:rgba(87,166,255,.3); }
+.sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+</style>
+
+<style id="components">
+.wrap{ width:100%; max-width:1180px; margin:0 auto; padding:0 18px; }
+.topbar{
+  display:flex; align-items:center; gap:12px; justify-content:space-between;
+  padding:16px 0 12px; position:sticky; top:0; z-index:30;
+  background:linear-gradient(180deg, rgba(11,15,20,.92), rgba(11,15,20,.55) 70%, transparent);
+  backdrop-filter:blur(14px) saturate(140%);
+}
+.brand{ display:flex; align-items:center; gap:10px; min-width:0; }
+.brand-mark{
+  width:34px; height:34px; flex:0 0 34px; border-radius:10px;
+  background:linear-gradient(150deg, rgba(87,166,255,.9), rgba(0,229,255,.75));
+  display:grid; place-items:center; box-shadow:0 8px 22px rgba(87,166,255,.28);
+}
+.brand-mark svg{ width:19px; height:19px; }
+.brand h1{ font-size:16px; font-weight:700; letter-spacing:-.01em; }
+.brand p{ font-size:11.5px; color:var(--dim); margin-top:2px; }
+.top-actions{ display:flex; gap:8px; flex:0 0 auto; }
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  height:38px; padding:0 14px; border-radius:var(--r-btn);
+  border:1px solid var(--line); background:var(--panel); color:var(--text);
+  font:inherit; font-size:13px; font-weight:600; cursor:pointer;
+  transition:background var(--dur) var(--ease), border-color var(--dur) var(--ease), transform var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.btn svg{ width:15px; height:15px; opacity:.9; }
+.btn:hover{ background:rgba(255,255,255,.1); border-color:var(--line-2); }
+.btn:active{ transform:translateY(1px); }
+.btn-ghost{ background:transparent; color:var(--muted); }
+.btn-primary{
+  background:linear-gradient(180deg, rgba(87,166,255,.98), rgba(40,120,220,.95));
+  border-color:rgba(120,190,255,.5); color:#fff;
+  box-shadow:0 10px 26px rgba(60,130,240,.3);
+}
+.btn-primary:hover{ background:linear-gradient(180deg, #6cb2ff, #2f8cf0); }
+.btn-block{ width:100%; }
+.btn:focus-visible, .tab:focus-visible, .chip:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{
+  outline:2px solid rgba(120,190,255,.85); outline-offset:2px;
+}
+
+.tabs{ display:flex; gap:6px; padding:4px; border-radius:14px; background:var(--panel-2); border:1px solid var(--line); }
+.tab{
+  flex:1; height:34px; border:0; border-radius:11px; background:transparent; color:var(--muted);
+  font:inherit; font-size:13px; font-weight:600; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;
+  transition:background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.tab svg{ width:14px; height:14px; }
+.tab[aria-selected="true"]{ background:rgba(87,166,255,.18); color:#dceaff; box-shadow:inset 0 0 0 1px rgba(120,190,255,.35); }
+
+.card{
+  background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+  box-shadow:0 16px 40px rgba(0,0,0,.35);
+}
+.section{ padding:14px 16px; border-top:1px solid var(--line); }
+.section:first-of-type{ border-top:0; }
+.section-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; }
+.section-title{ font-size:12.5px; font-weight:700; letter-spacing:.02em; color:var(--muted); display:flex; align-items:center; gap:7px; }
+.section-title svg{ width:14px; height:14px; opacity:.75; }
+.field{ display:grid; gap:6px; }
+.field + .field{ margin-top:12px; }
+.label{ font-size:12px; color:var(--muted); display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.label b{ color:var(--text); font-weight:600; font-variant-numeric:tabular-nums; }
+input[type="text"], textarea, select{
+  width:100%; background:rgba(255,255,255,.05); border:1px solid var(--line); color:var(--text);
+  border-radius:10px; padding:10px 12px; font:inherit; font-size:13.5px;
+  transition:border-color var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+textarea{ resize:vertical; min-height:64px; line-height:1.5; }
+input[type="text"]:focus, textarea:focus, select:focus{ border-color:rgba(120,190,255,.6); background:rgba(255,255,255,.07); }
+select{ appearance:none; background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%); background-position:calc(100% - 16px) 50%, calc(100% - 11px) 50%; background-size:5px 5px,5px 5px; background-repeat:no-repeat; padding-right:32px; }
+.row{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+@media (max-width:560px){ .row{ grid-template-columns:1fr; } }
+
+input[type="range"]{
+  -webkit-appearance:none; appearance:none; width:100%; height:4px; border-radius:99px;
+  background:linear-gradient(90deg, var(--accent) var(--fill,50%), rgba(255,255,255,.12) var(--fill,50%));
+  outline:none; margin:8px 0 2px;
+}
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none; width:16px; height:16px; border-radius:50%;
+  background:#eaf3ff; border:2px solid #5aa8ff; box-shadow:0 2px 8px rgba(0,0,0,.5); cursor:pointer;
+}
+input[type="range"]::-moz-range-thumb{ width:14px; height:14px; border-radius:50%; background:#eaf3ff; border:2px solid #5aa8ff; cursor:pointer; }
+input[type="color"]{
+  width:34px; height:34px; padding:0; border:1px solid var(--line-2); border-radius:9px; background:transparent; cursor:pointer;
+}
+input[type="color"]::-webkit-color-swatch-wrapper{ padding:2px; }
+input[type="color"]::-webkit-color-swatch{ border:none; border-radius:6px; }
+.color-row{ display:flex; align-items:center; gap:10px; }
+.color-row .hex{ font-size:12px; color:var(--dim); font-variant-numeric:tabular-nums; }
+
+.chip-grid{ display:flex; flex-wrap:wrap; gap:8px; }
+.chip{
+  height:32px; padding:0 12px; border-radius:var(--r-chip); border:1px solid var(--line);
+  background:rgba(255,255,255,.04); color:var(--muted); font:inherit; font-size:12.5px; font-weight:600; cursor:pointer;
+  display:inline-flex; align-items:center; gap:5px; transition:all var(--dur) var(--ease);
+}
+.chip:hover{ border-color:var(--line-2); color:var(--text); }
+.chip[aria-pressed="true"]{ background:rgba(87,166,255,.16); border-color:rgba(120,190,255,.5); color:#dceaff; }
+
+.switch{ display:flex; align-items:center; gap:9px; font-size:12.5px; color:var(--muted); cursor:pointer; user-select:none; }
+.switch input{ position:absolute; opacity:0; width:0; height:0; }
+.switch .track{
+  width:38px; height:22px; border-radius:99px; background:rgba(255,255,255,.12);
+  border:1px solid var(--line); position:relative; transition:background var(--dur) var(--ease);
+  flex:0 0 38px;
+}
+.switch .track::after{
+  content:""; position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:50%;
+  background:#dfe8f5; transition:transform var(--dur) var(--ease);
+}
+.switch input:checked + .track{ background:rgba(87,166,255,.85); border-color:rgba(120,190,255,.6); }
+.switch input:checked + .track::after{ transform:translateX(16px); }
+.switch input:focus-visible + .track{ outline:2px solid rgba(120,190,255,.85); outline-offset:2px; }
+
+.toast{
+  position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom)); transform:translate(-50%, 16px);
+  display:flex; align-items:center; gap:8px; padding:10px 16px; border-radius:12px;
+  background:rgba(18,24,33,.96); border:1px solid var(--line-2); box-shadow:0 18px 44px rgba(0,0,0,.55);
+  font-size:13px; opacity:0; pointer-events:none; transition:opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+  z-index:90; max-width:min(92vw, 420px);
+}
+.toast.show{ opacity:1; transform:translate(-50%,0); }
+.toast.err{ border-color:rgba(255,125,138,.5); }
+.toast svg{ width:15px; height:15px; flex:0 0 auto; }
+</style>
+
+<style id="pages">
+.layout{
+  display:grid; grid-template-columns:minmax(0,1fr) 380px; gap:18px; align-items:start;
+  padding:8px 0 30px;
+}
+@media (max-width:980px){ .layout{ grid-template-columns:minmax(0,1fr); gap:14px; } }
+
+.editor{ overflow:hidden; }
+.editor-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 14px; }
+.mode-hint{ font-size:11.5px; color:var(--dim); }
+.pane{ display:none; padding:16px; }
+.pane.active{ display:block; }
+.pane-note{ font-size:11.5px; color:var(--dim); line-height:1.55; margin-top:6px; }
+
+.dropzone{
+  display:grid; place-items:center; gap:8px; text-align:center; padding:26px 16px;
+  border:1px dashed rgba(255,255,255,.18); border-radius:14px; background:rgba(255,255,255,.03);
+  cursor:pointer; transition:all var(--dur) var(--ease);
+}
+.dropzone:hover, .dropzone.drag{ border-color:rgba(120,190,255,.55); background:rgba(87,166,255,.08); }
+.dropzone svg{ width:28px; height:28px; opacity:.7; }
+.dropzone strong{ font-size:13.5px; font-weight:600; }
+.dropzone span{ font-size:11.5px; color:var(--dim); }
+.img-tools{ display:none; margin-top:14px; }
+.img-tools.show{ display:block; }
+.img-badge{
+  display:flex; align-items:center; gap:9px; padding:9px 11px; border-radius:11px;
+  background:rgba(255,255,255,.04); border:1px solid var(--line); font-size:12px; color:var(--muted);
+}
+.img-badge img{ width:32px; height:32px; border-radius:8px; object-fit:cover; background:rgba(0,0,0,.35); }
+.img-badge button{ margin-left:auto; }
+
+.stage{ padding:16px 16px 18px; position:sticky; top:76px; }
+@media (max-width:980px){ .stage{ position:static; } }
+.stage-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+.stage-title{ font-size:12.5px; font-weight:700; color:var(--muted); letter-spacing:.02em; }
+.stage-badge{ font-size:11px; color:#bcd7ff; background:rgba(87,166,255,.15); border:1px solid rgba(120,190,255,.3); padding:3px 9px; border-radius:99px; }
+.preview-shell{ display:grid; place-items:center; padding:14px; border-radius:16px; background:var(--panel-2); border:1px solid var(--line); }
+.checker{
+  width:min(300px, 74vw); aspect-ratio:1/1; border-radius:14px; position:relative;
+  background-color:#0f141b;
+  background-image:
+    linear-gradient(45deg, rgba(255,255,255,.055) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255,255,255,.055) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255,255,255,.055) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255,255,255,.055) 75%);
+  background-size:18px 18px; background-position:0 0,0 9px,9px -9px,-9px 0;
+  box-shadow:0 14px 34px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.06);
+  touch-action:none;
+}
+#preview{ width:100%; height:100%; display:block; border-radius:14px; cursor:grab; }
+#preview.dragging{ cursor:grabbing; }
+.guides{ position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity var(--dur) var(--ease); border-radius:14px; }
+.guides.show{ opacity:1; }
+.guides::before,.guides::after{ content:""; position:absolute; background:rgba(120,190,255,.45); }
+.guides::before{ left:50%; top:0; bottom:0; width:1px; transform:translateX(-.5px); }
+.guides::after{ top:50%; left:0; right:0; height:1px; transform:translateY(-.5px); }
+.guides .ring{ position:absolute; inset:6%; border:1px dashed rgba(120,190,255,.35); border-radius:4%; transition:border-radius var(--dur) var(--ease); }
+.guides[data-shape="circle"] .ring{ border-radius:50%; }
+.guides[data-shape="square"] .ring{ border-radius:0; }
+.stage-tools{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:12px; }
+.mini{ height:30px; padding:0 10px; font-size:12px; }
+.stage-note{ font-size:11.5px; color:var(--dim); margin-top:10px; line-height:1.5; }
+
+.export{ margin-top:14px; padding-top:14px; border-top:1px solid var(--line); }
+.size-row{ display:flex; flex-wrap:wrap; gap:7px; margin:8px 0 12px; }
+.export-actions{ display:grid; gap:8px; }
+.export-actions .btn{ height:42px; }
+.split{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.fineprint{ margin-top:10px; font-size:11px; color:var(--dim); line-height:1.55; }
+.kbd{ font-family:ui-monospace,monospace; font-size:10.5px; padding:1px 5px; border:1px solid var(--line); border-radius:5px; color:var(--muted); background:rgba(255,255,255,.04); }
+details.adv{ margin-top:10px; }
+details.adv summary{ cursor:pointer; font-size:12px; color:var(--muted); list-style:none; display:flex; align-items:center; justify-content:space-between; padding:8px 0; }
+details.adv summary::-webkit-details-marker{ display:none; }
+details.adv[open] summary{ color:var(--text); }
+details.adv .adv-body{ padding-top:6px; }
+@media (prefers-reduced-motion: reduce){ *{ transition:none !important; animation:none !important; } }
+
+
+details.export summary::-webkit-details-marker{ display:none; }
+.export-summary{
+  display:flex; align-items:center; justify-content:space-between; cursor:pointer; list-style:none;
+  padding:2px 0 8px; color:var(--muted);
+}
+.export-summary .chev{ width:16px; height:16px; transition:transform var(--dur) var(--ease); }
+details.export[open] .export-summary .chev{ transform:rotate(180deg); }
+details.export:not([open]) .export-body{ display:none; }
+.tip-list{ margin:0; padding-left:16px; display:grid; gap:6px; font-size:12px; color:var(--dim); line-height:1.6; }
+.tip-list b{ color:#bcd7ff; font-weight:600; }
+
+@media (max-width:980px){
+  .stage{
+    order:-1; position:sticky; top:0; z-index:25; padding:10px 12px 6px;
+    background:rgba(11,15,20,.94); backdrop-filter:blur(16px) saturate(140%);
+    border-radius:0 0 16px 16px; box-shadow:0 18px 34px rgba(0,0,0,.45);
+  }
+  .stage-head{ margin-bottom:8px; }
+  .brand p{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:200px; }
+  .stage-head .stage-badge{ font-size:10px; }
+  .preview-shell{ padding:0; background:transparent; border:0; display:flex; align-items:center; justify-content:center; gap:12px; }
+  .checker{ width:108px; flex:0 0 108px; }
+  #preview{ border-radius:10px; }
+  .stage-tools{ margin-top:6px; }
+  .stage-tools .stage-note{ display:none; }
+  .stage:has(details.export[open]){ position:static; }
+}
+</style>
 </head>
 <body>
-    <div class="header">
-        <h1><i class="fas fa-icons"></i> Kudog专业ICO图标生成器</h1>
+
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.2"/></svg>
+      </div>
+      <div>
+        <h1>Kudog 图标工坊</h1>
+        <p>纯本地生成 · 不上传任何图片 · 多尺寸 ICO</p>
+      </div>
     </div>
-     
-    <div class="container">
-        <div class="panel controls">
-            <div class="tabs">
-                <button class="tab-btn active" id="textTabBtn"><i class="fas fa-font"></i> 文字图标</button>
-                <button class="tab-btn" id="imageTabBtn"><i class="fas fa-image"></i> 图片图标</button>
-            </div>
-             
-            <div id="textTab" class="tab-content active">
-                <div class="form-group">
-                    <label for="iconText"><i class="fas fa-text-height"></i> 文字内容</label>
-                    <div class="text-input-container">
-                        <textarea id="iconText" >图</textarea>
-                        <div class="style-buttons">
-                            <button id="boldBtn" class="text-style-btn">
-                                <i class="fas fa-bold"></i> 加粗
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                 
-                <div class="form-row">
-                    <div class="form-group half-width">
-                        <label><i class="fas fa-paint-brush"></i> 文字颜色</label>
-                        <div class="color-picker-container">
-                            <input type="color" id="textColor" value="#FF0000">
-                            <div class="color-preview" id="textColorPreview" style="background-color: #FF0000;"></div>
-                        </div>
-                    </div>
-                     
-                    <div class="form-group half-width">
-                        <label><i class="fas fa-fill"></i>背景色&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;透明
-                            <div class="transparent-option">
-                                <input type="checkbox" id="transparentBg" checked>
-                            </div>
-                        </label>
-                        <div class="color-picker-container">
-                            <input type="color" id="bgColor" value="#2196F3">
-                            <div class="color-preview" id="bgColorPreview" style="background-image: linear-gradient(45deg, #ccc 25%, transparent 25%), linear-gradient(-45deg, #ccc 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #ccc 75%), linear-gradient(-45deg, transparent 75%, #ccc 75%); background-size: 10px 10px; background-position: 0 0, 0 5px, 5px -5px, -5px 0px;"></div>
-                        </div>
-                    </div>
-                </div>
-                 
-                <div class="form-row">
-                    <div class="form-group half-width">
-                        <label><i class="fas fa-font"></i> 字体</label>
-                        <select id="fontFamily">
-                            <option value="KaiTi" selected>楷体</option>
-                            <option value="Arial">Arial</option>
-                            <option value="Verdana">Verdana</option>
-                            <option value="Helvetica">Helvetica</option>
-                            <option value="Courier New">Courier New</option>
-                            <option value="Georgia">Georgia</option>
-                            <option value="Times New Roman">Times New Roman</option>
-                            <option value="Microsoft YaHei">微软雅黑</option>
-                            <option value="SimSun">宋体</option>
-                            <option value="FangSong">仿宋</option>
-                            <option value="LiSu">隶书</option>
-                            <option value="YouYuan">幼圆</option>
-                            <option value="'Noto Sans SC', sans-serif">Noto Sans SC (思源黑体)</option>
-                            <option value="'Noto Serif SC', serif">Noto Serif SC (思源宋体)</option>
-                            <option value="'ZCOOL XiaoWei', serif">站酷小薇体</option>
-                            <option value="'ZCOOL QingKe HuangYou', cursive">站酷庆科黄油体</option>
-                            <option value="'ZCOOL KuaiLe', cursive">站酷快乐体</option>
-                            <option value="'Ma Shan Zheng', cursive">马善政体</option>
-                        </select>
-                    </div>
-                     
-                    <div class="form-group half-width">
-                        <label><i class="fas fa-shapes"></i> 图标形状</label>
-                        <select id="iconShape">
-                            <option value="rounded">方形圆角</option>
-                            <option value="circle">圆形</option>
-                            <option value="square">方形</option>
-                        </select>
-                    </div>
-                </div>
-                 
-                <div class="form-group">
-                    <label><i class="fas fa-text-height"></i> 字体大小</label>
-                    <div class="slider-container">
-                        <input type="range" id="fontSize" min="10" max="300" value="230">
-                        <span id="fontSizeValue">230px</span>
-                    </div>
-                     
-                    <div class="line-spacing-control">
-                        <label><i class="fas fa-arrows-alt-v"></i> 行间距</label>
-                        <div class="slider-container">
-                            <input type="range" id="lineSpacing" min="0.8" max="2.0" step="0.1" value="1.2">
-                            <span id="lineSpacingValue">1.2x</span>
-                        </div>
-                    </div>
-                </div>
-                 
-                <div class="form-row">
-                    <div class="form-group half-width">
-                        <label><i class="fas fa-ruler-vertical"></i> 垂直偏移</label>
-                        <div class="slider-container">
-                            <input type="range" id="verticalOffset" min="-30" max="30" value="0">
-                            <span id="verticalOffsetValue">0px</span>
-                        </div>
-                    </div>
-                     
-                    <div class="form-group half-width">
-                        <label><i class="fas fa-ruler-horizontal"></i> 横向偏移</label>
-                        <div class="slider-container">
-                            <input type="range" id="horizontalOffset" min="-30" max="30" value="0">
-                            <span id="horizontalOffsetValue">0px</span>
-                        </div>
-                    </div>
-                </div>
-                 
-                <div class="font-adjustment">
-                    <h4><i class="fas fa-sliders-h"></i> 字体微调</h4>
-                    <div class="form-group">
-                        <label><i class="fas fa-text-height"></i> 字体基线调整</label>
-                        <div class="slider-container">
-                            <input type="range" id="fontBaseline" min="-0.2" max="0.2" step="0.01" value="0">
-                            <span id="fontBaselineValue">0em</span>
-                        </div>
-                        <div class="example-text">针对不同字体调整垂直位置</div>
-                    </div>
-                </div>
-            </div>
-             
-            <div id="imageTab" class="tab-content">
-                <div class="form-group">
-                    <label for="imageUpload"><i class="fas fa-cloud-upload-alt"></i> 上传图片</label>
-                    <div class="upload-area" id="uploadArea">
-                        <i class="fas fa-cloud-upload-alt"></i>
-                        <h3>拖放图片或点击上传</h3>
-                        <p>支持 JPG, PNG, GIF 格式</p>
-                        <button class="upload-btn"><i class="fas fa-folder-open"></i> 选择图片</button>
-                    </div>
-                    <input type="file" id="imageUpload" accept="image/*" style="display: none;">
-                </div>
-                 
-                <div class="image-preview-container" id="imagePreviewContainer">
-                    <label><i class="fas fa-image"></i> 图片预览</label>
-                    <img id="uploadedImage" src="" alt="上传的图片">
-                </div>
-                 
-                <div class="image-controls" id="imageControls">
-                    <div class="crop-option1">
-                        <h4><i class="fas fa-crop-alt"></i> 裁剪模式</h4>
-                        <select id="cropMode">
-						    <option value="containr" selected>适应 (保持比例)</option>
-                            <option value="cover">填充 (保持比例)</option>
-                        </select>
-                    </div>
-                     
-                    <div class="crop-option2">
-                       	    <label><i class="fas fa-shapes"></i> 图标形状</label>
-                            <select id="imageShape">
-                            <option value="rounded" selected>方形圆角</option>
-                            <option value="circle">圆形</option>
-                            <option value="square">方形</option>
-                        </select>
-                    </div>
-                    
-                    <div class="adjustment-grid">
-                        <div class="form-group">
-                            <label><i class="fas fa-sliders-h"></i> 透明度</label>
-                            <div class="slider-container">
-                                <input type="range" id="imageOpacity" min="0" max="100" value="100">
-                                <span id="imageOpacityValue">100%</span>
-                            </div>
-                        </div>
-                         
-                        <div class="form-group">
-                            <label><i class="fas fa-search-plus"></i> 缩放比例</label>
-                            <div class="slider-container">
-                                <input type="range" id="imageScale" min="50" max="280" value="100">
-                                <span id="imageScaleValue">100%</span>
-                            </div>
-                        </div>
-                    </div>
-                     
-                    <div class="adjustment-grid">
-                        <div class="form-group">
-                            <label><i class="fas fa-arrows-alt-v"></i> 垂直位置</label>
-                            <div class="slider-container">
-                                <input type="range" id="imageVertical" min="-180" max="180" value="0">
-                                <span id="imageVerticalValue">0px</span>
-                            </div>
-                        </div>
-                         
-                        <div class="form-group">
-                            <label><i class="fas fa-arrows-alt-h"></i> 水平位置</label>
-                            <div class="slider-container">
-                                <input type="range" id="imageHorizontal" min="-180" max="180" value="0">
-                                <span id="imageHorizontalValue">0px</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+    <div class="top-actions">
+      <button class="btn btn-ghost" id="resetBtn" type="button" title="重置为默认（R）">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        重置
+      </button>
+    </div>
+  </header>
 
-            </div>
-             
-            <div class="update-log" id="updateLog">
-                <h3><i class="fas fa-clipboard-list"></i> 更新日志 <i class="fas fa-chevron-down"></i></h3>
-                <div class="update-log-content">
-                    <p><strong>(位置缩放修复版)</strong></p>
-
-                </div>
-            </div>
+  <div class="layout">
+    <!-- 左：编辑器 -->
+    <section class="card editor" aria-label="图标编辑器">
+      <div class="editor-head">
+        <div class="tabs" role="tablist" aria-label="编辑模式">
+          <button class="tab" role="tab" id="tabText" aria-selected="true" aria-controls="paneText" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 6h14M12 6v13M9 19h6"/></svg>文字图标
+          </button>
+          <button class="tab" role="tab" id="tabImage" aria-selected="false" aria-controls="paneImage" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M4 16l5-5 4 4 3-3 4 4"/><circle cx="8.5" cy="8" r="1.3"/></svg>图片图标
+          </button>
         </div>
-         
-        <div class="panel preview-panel">
-            <h2 class="panel-title"><i class="fas fa-eye"></i> 图标预览 <span class="mode-indicator" id="modeIndicator">文字模式</span></h2>
-             
-            <div class="icon-canvas" id="iconCanvas">
-                <div class="center-guides" id="centerGuides">
-                    <div class="center-line horizontal-line"></div>
-                    <div class="center-line vertical-line"></div>
-                </div>
-                <div class="center-indicator" id="centerIndicator"></div>
-                <div class="circle-overlay" id="circleOverlay"></div>
-                <div class="text-center-highlight">
-                    <div class="text-center-box" id="textCenterBox"></div>
-                </div>
-                <div id="textPreview" class="text-preview">图</div>
-                <div class="preview-image-container">
-                    <img id="imagePreview">
-                </div>
-            </div>
-             
-            <button class="debug-toggle" id="toggleDebugBtn"><i class="fas fa-eye"></i> 显示参考线</button>
-             
-            <div class="download-options">
-                <div>
-                    <label for="downloadSize"><i class="fas fa-ruler"></i> 主尺寸:</label>
-                    <select id="downloadSize">
-                        <option value="16">16×16</option>
-                        <option value="32">32×32</option>
-                        <option value="48">48×48</option>
-                        <option value="64">64×64</option>
-                        <option value="128">128×128</option>
-                        <option value="256" selected>256×256</option>
-                    </select>
-                </div>
-            </div>
-             
-            <div class="format-title">下载格式</div>
-            <div class="format-options">
-                <button class="download-btn" id="downloadPngBtn"><i class="fas fa-file-image"></i> 下载PNG图标</button>
-                <button class="download-btn ico" id="downloadIcoBtn"><i class="fas fa-file-download"></i> 下载ICO图标</button>
-            </div>
-             
-        </div>
-    </div>
-          
-    <div class="success-message" id="successMessage">
-        <i class="fas fa-check-circle"></i>
-        <span id="messageText">操作成功！</span>
-    </div>
- 
-    <script>
-        // 文字样式状态
-        const textStyles = {
-            bold: false
-        };
-         
-        // 当前活动标签
-        let activeTab = 'text';
-        // 调试模式状态
-        let debugMode = true;
-        // 当前上传的图片
-        let uploadedImage = null;
-         
-        // 字体基线调整值
-        let fontBaselineAdjustment = 0;
-         
-        // DOM元素
-        const elements = {
-            textTabBtn: document.getElementById('textTabBtn'),
-            imageTabBtn: document.getElementById('imageTabBtn'),
-            textTab: document.getElementById('textTab'),
-            imageTab: document.getElementById('imageTab'),
-            boldBtn: document.getElementById('boldBtn'),
-            iconText: document.getElementById('iconText'),
-            textColor: document.getElementById('textColor'),
-            bgColor: document.getElementById('bgColor'),
-            fontSize: document.getElementById('fontSize'),
-            fontSizeValue: document.getElementById('fontSizeValue'),
-            verticalOffset: document.getElementById('verticalOffset'),
-            verticalOffsetValue: document.getElementById('verticalOffsetValue'),
-            horizontalOffset: document.getElementById('horizontalOffset'),
-            horizontalOffsetValue: document.getElementById('horizontalOffsetValue'),
-            fontFamily: document.getElementById('fontFamily'),
-            iconShape: document.getElementById('iconShape'),
-            iconCanvas: document.getElementById('iconCanvas'),
-            textPreview: document.getElementById('textPreview'),
-            downloadSize: document.getElementById('downloadSize'),
-            downloadPngBtn: document.getElementById('downloadPngBtn'),
-            downloadIcoBtn: document.getElementById('downloadIcoBtn'),
-            textColorPreview: document.getElementById('textColorPreview'),
-            bgColorPreview: document.getElementById('bgColorPreview'),
-            successMessage: document.getElementById('successMessage'),
-            messageText: document.getElementById('messageText'),
-            transparentBg: document.getElementById('transparentBg'),
-            updateLog: document.getElementById('updateLog'),
-            toggleDebugBtn: document.getElementById('toggleDebugBtn'),
-            centerGuides: document.getElementById('centerGuides'),
-            centerIndicator: document.getElementById('centerIndicator'),
-            textCenterBox: document.getElementById('textCenterBox'),
-            lineSpacing: document.getElementById('lineSpacing'),
-            lineSpacingValue: document.getElementById('lineSpacingValue'),
-            modeIndicator: document.getElementById('modeIndicator'),
-            uploadArea: document.getElementById('uploadArea'),
-            imageUpload: document.getElementById('imageUpload'),
-            uploadedImage: document.getElementById('uploadedImage'),
-            imagePreviewContainer: document.getElementById('imagePreviewContainer'),
-            imageControls: document.getElementById('imageControls'),
-            cropMode: document.getElementById('cropMode'),
-            imageOpacity: document.getElementById('imageOpacity'),
-            imageOpacityValue: document.getElementById('imageOpacityValue'),
-            imageShape: document.getElementById('imageShape'),
-            imageVertical: document.getElementById('imageVertical'),
-            imageVerticalValue: document.getElementById('imageVerticalValue'),
-            imageHorizontal: document.getElementById('imageHorizontal'),
-            imageHorizontalValue: document.getElementById('imageHorizontalValue'),
-            imageScale: document.getElementById('imageScale'),
-            imageScaleValue: document.getElementById('imageScaleValue'),
-            circleOverlay: document.getElementById('circleOverlay'),
-            imagePreview: document.getElementById('imagePreview'),
-            fontBaseline: document.getElementById('fontBaseline'),
-            fontBaselineValue: document.getElementById('fontBaselineValue')
-        };
-         
-        // 切换标签页
-        function openTab(tabName) {
-            activeTab = tabName;
-             
-            // 更新标签按钮状态
-            elements.textTabBtn.classList.toggle('active', tabName === 'text');
-            elements.imageTabBtn.classList.toggle('active', tabName === 'image');
-             
-            // 更新标签内容显示
-            elements.textTab.classList.toggle('active', tabName === 'text');
-            elements.imageTab.classList.toggle('active', tabName === 'image');
-             
-            // 更新预览显示
-            elements.textPreview.style.display = tabName === 'text' ? 'flex' : 'none';
-            elements.imagePreview.style.display = tabName === 'image' ? 'block' : 'none';
-             
-            // 更新模式指示器
-            elements.modeIndicator.textContent = tabName === 'text' ? '文字模式' : '图片模式';
-             
-            // 重置圆角覆盖
-            updateShapeOverlay();
-             
-            // 如果是图片模式且没有上传图片，隐藏图片控制
-            if (tabName === 'image' && !uploadedImage) {
-                elements.imageControls.style.display = 'none';
-            }
-        }
-         
-        // 更新字体大小显示
-        function updateFontSize() {
-            elements.fontSizeValue.textContent = elements.fontSize.value + 'px';
-            updateTextPreview();
-        }
-         
-        // 更新行间距显示
-        function updateLineSpacing() {
-            elements.lineSpacingValue.textContent = elements.lineSpacing.value + 'x';
-            updateTextPreview();
-        }
-         
-        // 更新垂直偏移显示
-        function updateVerticalOffset() {
-            elements.verticalOffsetValue.textContent = elements.verticalOffset.value + 'px';
-            updateTextPreview();
-        }
-         
-        // 更新横向偏移显示
-        function updateHorizontalOffset() {
-            elements.horizontalOffsetValue.textContent = elements.horizontalOffset.value + 'px';
-            updateTextPreview();
-        }
-         
-        // 更新字体基线调整显示
-        function updateFontBaseline() {
-            fontBaselineAdjustment = parseFloat(elements.fontBaseline.value);
-            elements.fontBaselineValue.textContent = fontBaselineAdjustment.toFixed(2) + 'em';
-            updateTextPreview();
-        }
-         
-        // 实时更新颜色预览
-        function updateColorPreviews() {
-            elements.textColorPreview.style.backgroundColor = elements.textColor.value;
-            
-            // 根据透明复选框状态更新背景色预览
-            if (elements.transparentBg.checked) {
-                elements.bgColorPreview.style.backgroundImage = "linear-gradient(45deg, #ccc 25%, transparent 25%), linear-gradient(-45deg, #ccc 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #ccc 75%), linear-gradient(-45deg, transparent 75%, #ccc 75%)";
-                elements.bgColorPreview.style.backgroundSize = "10px 10px";
-                elements.bgColorPreview.style.backgroundPosition = "0 0, 0 5px, 5px -5px, -5px 0px";
-                elements.bgColorPreview.style.backgroundColor = "transparent";
-            } else {
-                elements.bgColorPreview.style.backgroundImage = "none";
-                elements.bgColorPreview.style.backgroundColor = elements.bgColor.value;
-            }
-            
-            updateTextPreview();
-        }
-         
-        // 实时更新文字预览
-        function updateTextPreview() {
-            // 获取文本内容
-            const text = elements.iconText.value;
-             
-            // 更新预览
-            elements.textPreview.textContent = text;
-            elements.textPreview.style.color = elements.textColor.value;
-             
-            // 设置行间距
-            const lineSpacing = parseFloat(elements.lineSpacing.value);
-            elements.textPreview.style.lineHeight = lineSpacing + 'em';
-             
-            // 设置背景色或透明
-            if (elements.transparentBg.checked) {
-                elements.iconCanvas.style.backgroundColor = 'transparent';
-            } else {
-                elements.iconCanvas.style.backgroundColor = elements.bgColor.value;
-            }
-             
-            elements.textPreview.style.fontSize = elements.fontSize.value + 'px';
-            elements.textPreview.style.fontFamily = elements.fontFamily.value;
-             
-            // 应用文字样式
-            elements.textPreview.style.fontWeight = textStyles.bold ? 'bold' : 'normal';
-            elements.textPreview.style.fontStyle = 'normal'; // 斜体功能已移除
-             
-            // 应用偏移
-            elements.textPreview.style.transform = `translate(${elements.horizontalOffset.value}px, ${elements.verticalOffset.value}px)`;
-             
-            // 确保文本居中
-            centerTextPreview();
-            
-            // 应用形状
-            const shape = elements.iconShape.value;
-            elements.iconCanvas.style.borderRadius = '0';
-            if (shape === 'circle') {
-                elements.iconCanvas.style.borderRadius = '50%';
-            } else if (shape === 'rounded') {
-                elements.iconCanvas.style.borderRadius = '18px';
-            }
-            
-            // 更新形状覆盖
-            updateShapeOverlay();
-        }
-         
-        // 确保文本居中显示
-        function centerTextPreview() {
-            // 确保文本在容器中居中
-            elements.textPreview.style.display = 'flex';
-            elements.textPreview.style.justifyContent = 'center';
-            elements.textPreview.style.alignItems = 'center';
-            elements.textPreview.style.textAlign = 'center';
-        }
-         
-        // 切换文字样式
-        function toggleTextStyle(style) {
-            textStyles[style] = !textStyles[style];
-            elements[style + 'Btn'].classList.toggle('active', textStyles[style]);
-            updateTextPreview();
-        }
-         
-        // 更新图片透明度显示
-        function updateImageOpacity() {
-            elements.imageOpacityValue.textContent = elements.imageOpacity.value + '%';
-            if (uploadedImage) {
-                elements.imagePreview.style.opacity = elements.imageOpacity.value / 100;
-            }
-        }
-         
-        // 更新图片垂直位置显示
-        function updateImageVertical() {
-            elements.imageVerticalValue.textContent = elements.imageVertical.value + 'px';
-            updateImagePreview();
-        }
-         
-        // 更新图片水平位置显示
-        function updateImageHorizontal() {
-            elements.imageHorizontalValue.textContent = elements.imageHorizontal.value + 'px';
-            updateImagePreview();
-        }
-         
-        // 更新图片缩放比例显示
-        function updateImageScale() {
-            elements.imageScaleValue.textContent = elements.imageScale.value + '%';
-            updateImagePreview();
-        }
-         
-        // 更新图片预览位置
-        function updateImagePreview() {
-            if (!uploadedImage) return;
-             
-            // 设置预览图片
-            elements.imagePreview.src = elements.uploadedImage.src;
-            elements.imagePreview.style.opacity = elements.imageOpacity.value / 100;
-             
-            // 应用位置和缩放
-            const verticalOffset = parseInt(elements.imageVertical.value);
-            const horizontalOffset = parseInt(elements.imageHorizontal.value);
-            const scale = parseInt(elements.imageScale.value) / 100;
-             
-            // 使用transform组合多个变换
-            elements.imagePreview.style.transform = 
-                `translate(${horizontalOffset}px, ${verticalOffset}px)
-                 scale(${scale})`;
-             
-            // 更新圆形裁剪指示器
-            updateShapeOverlay();
-            
-            // 应用形状
-            const shape = elements.imageShape.value;
-            if (shape === 'circle') {
-                elements.iconCanvas.style.borderRadius = '50%';
-            } else if (shape === 'rounded') {
-                elements.iconCanvas.style.borderRadius = '15%';
-            } else {
-                elements.iconCanvas.style.borderRadius = '0';
-            }
-        }
-         
-        // 更新形状覆盖层
-        function updateShapeOverlay() {
-            const shape = activeTab === 'text' ? elements.iconShape.value : elements.imageShape.value;
-            const iconCanvas = elements.iconCanvas;
-            const centerX = iconCanvas.offsetWidth / 2;
-            const centerY = iconCanvas.offsetHeight / 2;
-             
-            if (shape === 'circle') {
-                const radius = iconCanvas.offsetWidth / 2;
-                elements.circleOverlay.style.display = 'block';
-                elements.circleOverlay.style.width = `${radius * 2}px`;
-                elements.circleOverlay.style.height = `${radius * 2}px`;
-                elements.circleOverlay.style.left = `${centerX - radius}px`;
-                elements.circleOverlay.style.top = `${centerY - radius}px`;
-            } else {
-                elements.circleOverlay.style.display = 'none';
-            }
-        }
-         
-        // 处理图片上传
-        function handleImageUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-             
-            // 检查文件类型
-            if (!file.type.match('image.*')) {
-                showMessage('请上传图片文件！', 'error');
-                return;
-            }
-             
-            // 检查文件大小（最大5MB）
-            if (file.size > 5 * 1024 * 1024) {
-                showMessage('文件大小不能超过5MB！', 'error');
-                return;
-            }
-             
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                uploadedImage = new Image();
-                uploadedImage.onload = function() {
-                    // 显示预览（但保持隐藏状态）
-                    elements.uploadedImage.src = e.target.result;
-                    elements.imagePreviewContainer.style.display = 'none';
-                     
-                    // 显示图片处理选项
-                    elements.imageControls.style.display = 'block';
-                     
-                    // 重置位置和缩放
-                    elements.imageVertical.value = 0;
-                    elements.imageVerticalValue.textContent = '0px';
-                    elements.imageHorizontal.value = 0;
-                    elements.imageHorizontalValue.textContent = '0px';
-                    elements.imageScale.value = 100;
-                    elements.imageScaleValue.textContent = '100%';
-                     
-                    // 更新图片预览位置
-                    updateImagePreview();
-                     
-                    // 显示成功消息
-                    showMessage('图片上传成功！');
-                };
-                uploadedImage.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
-         
-        // 绘制文字图标到Canvas
-        function drawTextIconToCanvas(ctx, size) {
-            const scale = size / 256;
-             
-            // 计算缩放后的字体大小 - 与预览完全一致
-            let fontSize = parseFloat(elements.fontSize.value) * scale;
-             
-            // 设置字体样式
-            let fontStyle = '';
-            if (textStyles.bold) fontStyle += 'bold ';
-             
-            ctx.font = `${fontStyle}${fontSize}px ${elements.fontFamily.value}`;
-            ctx.fillStyle = elements.textColor.value;
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-             
-            // 获取文本内容
-            const textContent = elements.iconText.value;
-             
-            // 修复换行问题
-            const lines = textContent.split(/\r?\n/);
-             
-            // 计算行高
-            const lineSpacing = parseFloat(elements.lineSpacing.value);
-            const lineHeight = fontSize * lineSpacing;
-             
-            // 计算总高度
-            const totalHeight = (lines.length - 1) * lineHeight + fontSize;
-             
-            // 计算文本块顶部位置
-            const top = (size - totalHeight) / 2;
-             
-            // 应用偏移
-            const verticalOffset = parseFloat(elements.verticalOffset.value || 0) * scale;
-            const horizontalOffset = parseFloat(elements.horizontalOffset.value || 0) * scale;
-             
-            // 应用字体基线调整
-            const baselineAdjustment = fontSize * fontBaselineAdjustment;
-             
-            // 绘制每一行文本 - 不自动调整字体大小，保持与预览一致
-            for (let i = 0; i < lines.length; i++) {
-                let line = lines[i];
-                // 计算当前行的y坐标
-                const y = top + (fontSize / 2) + (i * lineHeight) + verticalOffset + baselineAdjustment;
-                ctx.fillText(line, size / 2 + horizontalOffset, y);
-            }
-        }
-         
-        // 绘制图片图标到Canvas - 修复版
-        function drawImageIconToCanvas(ctx, size) {
-            const shape = elements.imageShape.value;
-            const cropMode = elements.cropMode.value;
-            const opacity = elements.imageOpacity.value / 100;
-            const verticalOffset = parseInt(elements.imageVertical.value);
-            const horizontalOffset = parseInt(elements.imageHorizontal.value);
-            const scale = parseInt(elements.imageScale.value) / 100;
-             
-            // 计算缩放因子（与预览保持一致）
-            const scaleFactor = size / 256;
-             
-            // 应用缩放后的偏移（与预览中的视觉效果完全匹配）
-            const scaledVerticalOffset = verticalOffset * scaleFactor;
-            const scaledHorizontalOffset = horizontalOffset * scaleFactor;
-            const finalScale = scale * scaleFactor;
-             
-            // 设置透明度
-            ctx.globalAlpha = opacity;
-             
-            // 创建裁剪区域
-            ctx.save();
-             
-            if (shape === 'circle') {
-                // 圆形裁剪
-                ctx.beginPath();
-                ctx.arc(size/2, size/2, size/2, 0, Math.PI * 2);
-                ctx.closePath();
-                ctx.clip();
-            } else if (shape === 'rounded') {
-                // 圆角矩形裁剪
-                const radius = size * 0.15;
-                ctx.beginPath();
-                ctx.moveTo(radius, 0);
-                ctx.lineTo(size - radius, 0);
-                ctx.quadraticCurveTo(size, 0, size, radius);
-                ctx.lineTo(size, size - radius);
-                ctx.quadraticCurveTo(size, size, size - radius, size);
-                ctx.lineTo(radius, size);
-                ctx.quadraticCurveTo(0, size, 0, size - radius);
-                ctx.lineTo(0, radius);
-                ctx.quadraticCurveTo(0, 0, radius, 0);
-                ctx.closePath();
-                ctx.clip();
-            }
-             
-            // 计算图片的绘制位置和大小（与预览逻辑完全一致）
-            const imageWidth = uploadedImage.width;
-            const imageHeight = uploadedImage.height;
-            const canvasAspect = 1; // 图标是正方形
-            const imageAspect = imageWidth / imageHeight;
-             
-            let drawWidth, drawHeight, drawX, drawY;
-             
-            if (cropMode === 'cover') {
-                // 覆盖模式 - 确保图片填充整个区域并保持比例
-                if (imageAspect >= canvasAspect) {
-                    drawHeight = size * finalScale;
-                    drawWidth = drawHeight * imageAspect;
-                } else {
-                    drawWidth = size * finalScale;
-                    drawHeight = drawWidth / imageAspect;
-                }
-            } else {
-                // 适应模式 - 确保图片完全可见并保持比例
-                if (imageAspect >= canvasAspect) {
-                    drawWidth = size * finalScale;
-                    drawHeight = drawWidth / imageAspect;
-                } else {
-                    drawHeight = size * finalScale;
-                    drawWidth = drawHeight * imageAspect;
-                }
-            }
-             
-            // 计算居中位置并应用偏移
-            drawX = (size - drawWidth) / 2 + scaledHorizontalOffset;
-            drawY = (size - drawHeight) / 2 + scaledVerticalOffset;
-             
-            // 绘制图片
-            ctx.drawImage(uploadedImage, drawX, drawY, drawWidth, drawHeight);
-             
-            // 重置透明度
-            ctx.globalAlpha = 1.0;
-             
-            // 恢复状态
-            ctx.restore();
-        }
-         
-        // 下载PNG图标
-        function downloadPng() {
-            const downloadSize = parseInt(elements.downloadSize.value);
-             
-            // 创建canvas
-            const canvas = document.createElement('canvas');
-            canvas.width = downloadSize;
-            canvas.height = downloadSize;
-            const ctx = canvas.getContext('2d');
-             
-            // 绘制背景
-            if (activeTab === 'text' && !elements.transparentBg.checked) {
-                ctx.fillStyle = elements.bgColor.value;
-                drawBackground(ctx, downloadSize, activeTab === 'text' ? elements.iconShape.value : elements.imageShape.value);
-            } else {
-                ctx.clearRect(0, 0, downloadSize, downloadSize);
-            }
-             
-            // 根据当前模式绘制内容
-            if (activeTab === 'text') {
-                drawTextIconToCanvas(ctx, downloadSize);
-            } else if (activeTab === 'image' && uploadedImage) {
-                drawImageIconToCanvas(ctx, downloadSize);
-            } else {
-                showMessage('请先设置图标', 'error');
-                return;
-            }
-             
-            // 创建下载链接
-            const dataUrl = canvas.toDataURL('image/png');
-            const link = document.createElement('a');
-            link.download = `icon_${downloadSize}x${downloadSize}.png`;
-            link.href = dataUrl;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-             
-            showMessage(`PNG图标已下载 (${downloadSize}×${downloadSize})`);
-        }
-         
-        // 绘制背景
-        function drawBackground(ctx, size, shape) {
-            if (shape === 'circle') {
-                ctx.beginPath();
-                ctx.arc(size/2, size/2, size/2, 0, Math.PI * 2);
-                ctx.fill();
-            } else if (shape === 'rounded') {
-                const borderRadius = size * 0.15;
-                ctx.beginPath();
-                ctx.moveTo(borderRadius, 0);
-                ctx.lineTo(size - borderRadius, 0);
-                ctx.quadraticCurveTo(size, 0, size, borderRadius);
-                ctx.lineTo(size, size - borderRadius);
-                ctx.quadraticCurveTo(size, size, size - borderRadius, size);
-                ctx.lineTo(borderRadius, size);
-                ctx.quadraticCurveTo(0, size, 0, size - borderRadius);
-                ctx.lineTo(0, borderRadius);
-                ctx.quadraticCurveTo(0, 0, borderRadius, 0);
-                ctx.closePath();
-                ctx.fill();
-            } else {
-                ctx.fillRect(0, 0, size, size);
-            }
-        }
-         
-        // 下载ICO图标
-        function downloadIco() {
-            const downloadSize = parseInt(elements.downloadSize.value);
-             
-            // 创建canvas
-            const canvas = document.createElement('canvas');
-            canvas.width = downloadSize;
-            canvas.height = downloadSize;
-            const ctx = canvas.getContext('2d');
-             
-            // 绘制背景
-            if (activeTab === 'text' && !elements.transparentBg.checked) {
-                ctx.fillStyle = elements.bgColor.value;
-                drawBackground(ctx, downloadSize, elements.iconShape.value);
-            } else {
-                // 透明背景
-                ctx.clearRect(0, 0, downloadSize, downloadSize);
-            }
-             
-            // 根据当前模式绘制内容
-            if (activeTab === 'text') {
-                drawTextIconToCanvas(ctx, downloadSize);
-            } else if (activeTab === 'image' && uploadedImage) {
-                drawImageIconToCanvas(ctx, downloadSize);
-            } else {
-                showMessage('请先设置图标', 'error');
-                return;
-            }
-             
-            // 获取PNG数据
-            const pngData = canvas.toDataURL('image/png').split(',')[1];
-            const pngBuffer = Uint8Array.from(atob(pngData), c => c.charCodeAt(0));
-             
-            // 创建ICO文件头
-            const icoHeader = new Uint8Array([
-                0, 0, // Reserved
-                1, 0, // Image type (ICO)
-                1, 0  // Number of images
-            ]);
-             
-            // 创建ICO目录项
-            const icoDir = new Uint8Array(16);
-            icoDir[0] = downloadSize > 255 ? 0 : downloadSize; // Width
-            icoDir[1] = downloadSize > 255 ? 0 : downloadSize; // Height
-            icoDir[2] = 0; // Color palette
-            icoDir[3] = 0; // Reserved
-            icoDir[4] = 1; icoDir[5] = 0; // Color planes
-            icoDir[6] = 32; icoDir[7] = 0; // Bits per pixel
-             
-            // 设置图像数据大小
-            const size = pngBuffer.length;
-            icoDir[8] = size & 0xFF;
-            icoDir[9] = (size >> 8) & 0xFF;
-            icoDir[10] = (size >> 16) & 0xFF;
-            icoDir[11] = (size >> 24) & 0xFF;
-             
-            // 设置图像数据偏移量
-            const offset = icoHeader.length + icoDir.length;
-            icoDir[12] = offset & 0xFF;
-            icoDir[13] = (offset >> 8) & 0xFF;
-            icoDir[14] = (offset >> 16) & 0xFF;
-            icoDir[15] = (offset >> 24) & 0xFF;
-             
-            // 合并所有数据
-            const icoData = new Uint8Array(icoHeader.length + icoDir.length + pngBuffer.length);
-            icoData.set(icoHeader);
-            icoData.set(icoDir, icoHeader.length);
-            icoData.set(pngBuffer, icoHeader.length + icoDir.length);
-             
-            // 创建Blob
-            const blob = new Blob([icoData], { type: 'image/x-icon' });
-             
-            // 创建下载链接
-            const link = document.createElement('a');
-            link.href = URL.createObjectURL(blob);
-            link.download = `icon_${downloadSize}x${downloadSize}.ico`;
-            link.style.display = 'none';
-            document.body.appendChild(link);
-            link.click();
-             
-            // 清理
-            setTimeout(() => {
-                document.body.removeChild(link);
-                URL.revokeObjectURL(link.href);
-                showMessage(`ICO图标已下载 (${downloadSize}×${downloadSize})`);
-            }, 100);
-        }
-         
-        // 切换调试模式
-        function toggleDebugMode() {
-            debugMode = !debugMode;
-             
-            if (debugMode) {
-                elements.centerGuides.style.display = 'none';
-                elements.centerIndicator.style.display = 'none';
-                elements.textCenterBox.style.display = 'none';
-                elements.toggleDebugBtn.innerHTML = '<i class="fas fa-eye"></i> 显示参考线';
-            } else {
-                elements.centerGuides.style.display = 'block';
-                elements.centerIndicator.style.display = 'block';
-                elements.textCenterBox.style.display = 'block';
-                elements.toggleDebugBtn.innerHTML = '<i class="fas fa-eye-slash"></i> 隐藏参考线';
-            }
-        }
-         
-        // 显示消息
-        function showMessage(message, type = 'success') {
-            elements.messageText.textContent = message;
-            elements.successMessage.className = 'success-message';
-            if (type === 'error') elements.successMessage.classList.add('error');
-             
-            elements.successMessage.style.opacity = '1';
-            setTimeout(() => {
-                elements.successMessage.style.opacity = '0';
-            }, 3000);
-        }
-         
-        // 初始化事件监听器
-        function initEventListeners() {
-            // 标签页切换
-            elements.textTabBtn.addEventListener('click', () => openTab('text'));
-            elements.imageTabBtn.addEventListener('click', () => openTab('image'));
-             
-            // 文字样式（仅保留加粗）
-            elements.boldBtn.addEventListener('click', () => toggleTextStyle('bold'));
-             
-            // 输入变化
-            elements.fontSize.addEventListener('input', updateFontSize);
-            elements.lineSpacing.addEventListener('input', updateLineSpacing);
-            elements.verticalOffset.addEventListener('input', updateVerticalOffset);
-            elements.horizontalOffset.addEventListener('input', updateHorizontalOffset);
-            elements.textColor.addEventListener('input', updateColorPreviews);
-            elements.bgColor.addEventListener('input', updateColorPreviews);
-            elements.iconText.addEventListener('input', updateTextPreview);
-            elements.transparentBg.addEventListener('change', updateColorPreviews);
-            elements.fontFamily.addEventListener('change', updateTextPreview);
-            elements.iconShape.addEventListener('change', updateTextPreview);
-            elements.fontBaseline.addEventListener('input', updateFontBaseline);
-             
-            elements.imageOpacity.addEventListener('input', updateImageOpacity);
-            elements.imageVertical.addEventListener('input', updateImageVertical);
-            elements.imageHorizontal.addEventListener('input', updateImageHorizontal);
-            elements.imageScale.addEventListener('input', updateImageScale);
-            elements.imageShape.addEventListener('change', updateImagePreview);
-             
-            // 裁剪模式切换
-            elements.cropMode.addEventListener('change', updateImagePreview);
-             
-            // 下载按钮
-            elements.downloadPngBtn.addEventListener('click', downloadPng);
-            elements.downloadIcoBtn.addEventListener('click', downloadIco);
-             
-            // 更新日志
-            elements.updateLog.addEventListener('click', function() {
-                this.classList.toggle('expanded');
-                const icon = this.querySelector('i');
-                icon.className = this.classList.contains('expanded') 
-                    ? 'fas fa-chevron-up' 
-                    : 'fas fa-chevron-down';
-            });
-             
-            // 调试模式切换
-            elements.toggleDebugBtn.addEventListener('click', toggleDebugMode);
-             
-            // 图片上传
-            elements.uploadArea.addEventListener('click', () => elements.imageUpload.click());
-            elements.imageUpload.addEventListener('change', handleImageUpload);
-             
-             
-            // 拖放功能
-            elements.uploadArea.addEventListener('dragover', (e) => {
-                e.preventDefault();
-                elements.uploadArea.style.borderColor = '#4CAF50';
-                elements.uploadArea.style.background = 'rgba(0,0,0,0.2)';
-            });
-             
-            elements.uploadArea.addEventListener('dragleave', () => {
-                elements.uploadArea.style.borderColor = 'rgba(255, 255, 255, 0.3)';
-                elements.uploadArea.style.background = 'rgba(0,0,0,0.1)';
-            });
-             
-            elements.uploadArea.addEventListener('drop', (e) => {
-                e.preventDefault();
-                elements.uploadArea.style.borderColor = 'rgba(255, 255, 255, 0.3)';
-                elements.uploadArea.style.background = 'rgba(0,0,0,0.1)';
-                 
-                if (e.dataTransfer.files.length) {
-                    elements.imageUpload.files = e.dataTransfer.files;
-                    handleImageUpload({target: {files: e.dataTransfer.files}});
-                }
-            });
-        }
-         
-        // 初始化页面
-        function init() {
-            initEventListeners();
-            updateTextPreview();
-            updateFontSize();
-            updateLineSpacing();
-            updateVerticalOffset();
-            updateHorizontalOffset();
-            updateFontBaseline();
-            updateColorPreviews();
-            centerTextPreview();
-            updateImageOpacity();
-            updateImageVertical();
-            updateImageHorizontal();
-            updateImageScale();
-            toggleDebugMode();
-             
-            // 设置中心指示器位置
-            const centerIndicator = elements.centerIndicator;
-            centerIndicator.style.left = 'calc(50% - 9px)';
-            centerIndicator.style.top = 'calc(50% - 9px)';
-        }
-         
-        // 页面加载完成后初始化
-        document.addEventListener('DOMContentLoaded', init);
-    </script>
+        <span class="mode-hint" id="modeHint">文字已就绪</span>
+      </div>
 
+      <!-- 文字模式 -->
+      <div class="pane active" id="paneText" role="tabpanel" aria-labelledby="tabText">
+        <div class="field">
+          <label class="label" for="txtValue">文字内容 <span style="color:var(--dim)">支持换行</span></label>
+          <textarea id="txtValue" rows="2" maxlength="40" spellcheck="false">图</textarea>
+        </div>
+
+        <div class="row" style="margin-top:12px">
+          <div class="field">
+            <label class="label" for="txtFont">字体</label>
+            <select id="txtFont">
+              <option value="KaiTi">楷体</option>
+              <option value="SimHei">黑体</option>
+              <option value="SimSun">宋体</option>
+              <option value="FangSong">仿宋</option>
+              <option value="Microsoft YaHei">微软雅黑</option>
+              <option value="Impact">Impact</option>
+              <option value="Georgia">Georgia</option>
+              <option value="Arial">Arial</option>
+              <option value="Courier New">Courier New</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" for="txtSize">字号 <b id="txtSizeVal">150</b></label>
+            <input type="range" id="txtSize" min="24" max="256" value="150">
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:6px">
+          <label class="switch" style="margin-top:6px">
+            <input type="checkbox" id="txtBold" checked>
+            <span class="track"></span> 加粗
+          </label>
+          <label class="switch" style="margin-top:6px">
+            <input type="checkbox" id="txtAutoFit" checked>
+            <span class="track"></span> 自动适配画布
+          </label>
+        </div>
+
+        <div class="field" style="margin-top:12px">
+          <div class="label">颜色</div>
+          <div class="color-row">
+            <input type="color" id="txtColor" value="#ffffff" aria-label="文字颜色">
+            <span class="hex" id="txtColorHex">#FFFFFF</span>
+            <div class="chip-grid" style="margin-left:auto">
+              <button class="chip" data-swatch="#ffffff" type="button" style="background:#fff;border-color:#fff;width:22px;height:22px;padding:0"></button>
+              <button class="chip" data-swatch="#111111" type="button" style="background:#111;width:22px;height:22px;padding:0"></button>
+              <button class="chip" data-swatch="#57a6ff" type="button" style="background:#57a6ff;border-color:#57a6ff;width:22px;height:22px;padding:0"></button>
+              <button class="chip" data-swatch="#00e5ff" type="button" style="background:#00e5ff;border-color:#00e5ff;width:22px;height:22px;padding:0"></button>
+              <button class="chip" data-swatch="#ff7d8a" type="button" style="background:#ff7d8a;border-color:#ff7d8a;width:22px;height:22px;padding:0"></button>
+            </div>
+          </div>
+        </div>
+
+        <details class="adv">
+          <summary>高级排版 <span style="color:var(--dim)">行高 / 字距 / 位置</span></summary>
+          <div class="adv-body">
+            <div class="row">
+              <div class="field">
+                <label class="label" for="txtLine">行高 <b id="txtLineVal">1.2</b></label>
+                <input type="range" id="txtLine" min="0.8" max="2" step="0.05" value="1.2">
+              </div>
+              <div class="field">
+                <label class="label" for="txtTrack">字距 <b id="txtTrackVal">0</b></label>
+                <input type="range" id="txtTrack" min="-8" max="24" step="1" value="0">
+              </div>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label class="label" for="txtDx">水平偏移 <b id="txtDxVal">0</b></label>
+                <input type="range" id="txtDx" min="-80" max="80" value="0">
+              </div>
+              <div class="field">
+                <label class="label" for="txtDy">垂直偏移 <b id="txtDyVal">0</b></label>
+                <input type="range" id="txtDy" min="-80" max="80" value="0">
+              </div>
+            </div>
+            <label class="switch" style="margin-top:10px">
+              <input type="checkbox" id="txtShadow">
+              <span class="track"></span> 文字投影
+            </label>
+            <p class="pane-note">提示：也可以直接在右侧预览里拖动文字。</p>
+          </div>
+        </details>
+      </div>
+
+      <!-- 图片模式 -->
+      <div class="pane" id="paneImage" role="tabpanel" aria-labelledby="tabImage">
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="选择或拖入图片">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+          <strong>拖入图片 / 点击选择</strong>
+          <span>PNG · JPG · SVG · WEBP，也可直接 Ctrl+V 粘贴</span>
+        </div>
+        <input type="file" id="fileInput" accept="image/*" class="sr-only">
+        <div class="img-tools" id="imgTools">
+          <div class="img-badge">
+            <img id="imgThumb" alt="">
+            <span id="imgName">已载入</span>
+            <button class="btn btn-ghost mini" id="imgClear" type="button">移除</button>
+          </div>
+
+          <div class="row" style="margin-top:12px">
+            <div class="field">
+              <label class="label" for="imgFit">填充方式</label>
+              <select id="imgFit">
+                <option value="contain">适应（完整显示）</option>
+                <option value="cover">填充（铺满裁切）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="label" for="imgOpacity">不透明度 <b id="imgOpacityVal">100%</b></label>
+              <input type="range" id="imgOpacity" min="0" max="100" value="100">
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:8px">
+            <label class="label" for="imgScale">缩放 <b id="imgScaleVal">100%</b></label>
+            <input type="range" id="imgScale" min="30" max="300" value="100">
+          </div>
+          <div class="field" style="margin-top:4px">
+            <label class="label" for="imgBg">图片底色 <span style="color:var(--dim)">透明图可留空</span></label>
+            <div class="color-row">
+              <input type="color" id="imgBgColor" value="#0b0f14" aria-label="图片底色">
+              <label class="switch"><input type="checkbox" id="imgBgOn"><span class="track"></span> 使用底色</label>
+            </div>
+          </div>
+          <p class="pane-note">拖动预览可移动图片，滚轮可缩放；双击画布回到居中。</p>
+        </div>
+      </div>
+
+      <!-- 形状与背景（两种模式共用） -->
+      <div class="section">
+        <div class="section-head">
+          <div class="section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="6"/></svg>外形与背景
+          </div>
+          <div class="chip-grid" id="shapeChips">
+            <button class="chip" data-shape="square" type="button" aria-pressed="false">方形</button>
+            <button class="chip" data-shape="rounded" type="button" aria-pressed="true">圆角</button>
+            <button class="chip" data-shape="circle" type="button" aria-pressed="false">圆形</button>
+          </div>
+        </div>
+
+        <div class="field" id="radiusField">
+          <label class="label" for="radius">圆角比例 <b id="radiusVal">22%</b></label>
+          <input type="range" id="radius" min="0" max="50" value="22">
+        </div>
+
+        <div class="field" style="margin-top:12px">
+          <div class="label">背景</div>
+          <div class="chip-grid" id="bgChips">
+            <button class="chip" data-bg="transparent" type="button" aria-pressed="false">透明</button>
+            <button class="chip" data-bg="solid" type="button" aria-pressed="false">纯色</button>
+            <button class="chip" data-bg="gradient" type="button" aria-pressed="true">渐变</button>
+          </div>
+        </div>
+
+        <div id="bgColorFields" style="display:none;margin-top:10px">
+          <div class="row">
+            <div class="field">
+              <label class="label" for="bg1">颜色 1</label>
+              <div class="color-row"><input type="color" id="bg1" value="#57a6ff"><span class="hex" id="bg1Hex">#57A6FF</span></div>
+            </div>
+            <div class="field" id="bg2Field" style="display:none">
+              <label class="label" for="bg2">颜色 2</label>
+              <div class="color-row"><input type="color" id="bg2" value="#00e5ff"><span class="hex" id="bg2Hex">#00E5FF</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section tips">
+        <div class="section-head" style="margin-bottom:8px">
+          <div class="section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v4h1"/></svg>小贴士
+          </div>
+        </div>
+        <ul class="tip-list">
+          <li>16×16 只放 1–2 个字符并加粗，细笔画会在小尺寸糊掉。</li>
+          <li>做浏览器标签图标：纯色或渐变底更好认；做 Logo 水印：选透明底。</li>
+          <li>导出后把 <b>favicon.ico</b> 放到站点根目录，浏览器会自动读取。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 右：预览与导出 -->
+    <aside class="card stage" aria-label="预览与导出">
+      <div class="stage-head">
+        <div class="stage-title">实时预览</div>
+        <span class="stage-badge" id="stageBadge">256 px</span>
+      </div>
+
+      <div class="preview-shell">
+        <div class="checker" id="checker">
+          <canvas id="preview" width="512" height="512" aria-label="图标预览"></canvas>
+          <div class="guides" id="guides"><div class="ring"></div></div>
+        </div>
+      </div>
+
+      <div class="stage-tools">
+        <button class="btn btn-ghost mini" id="guideBtn" type="button" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M3 12h18"/></svg>参考线
+        </button>
+        <span class="stage-note" style="margin:0">拖动可移动 · 双击复位</span>
+      </div>
+
+      <details class="export" id="exportBox" open>
+        <summary class="export-summary">
+          <span class="section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M5 17v2h14v-2"/></svg>导出与下载</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <div class="export-body">
+        <div class="label" style="margin-bottom:2px">导出尺寸 <span style="color:var(--dim)">可多选</span></div>
+        <div class="size-row" id="sizeRow">
+          <button class="chip" data-size="16" type="button" aria-pressed="false">16</button>
+          <button class="chip" data-size="32" type="button" aria-pressed="false">32</button>
+          <button class="chip" data-size="48" type="button" aria-pressed="false">48</button>
+          <button class="chip" data-size="64" type="button" aria-pressed="false">64</button>
+          <button class="chip" data-size="128" type="button" aria-pressed="false">128</button>
+          <button class="chip" data-size="180" type="button" aria-pressed="false">180</button>
+          <button class="chip" data-size="256" type="button" aria-pressed="true">256</button>
+          <button class="chip" data-size="512" type="button" aria-pressed="false">512</button>
+        </div>
+
+        <div class="export-actions">
+          <button class="btn btn-primary btn-block" id="icoBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M5 17v2h14v-2"/></svg>
+            下载 favicon.ico（16–256 六档）
+          </button>
+          <div class="split">
+            <button class="btn" id="pngBtn" type="button">下载 PNG</button>
+            <button class="btn" id="copyBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 4H6a2 2 0 0 0-2 2v10"/></svg>复制 PNG
+            </button>
+          </div>
+          <button class="btn btn-ghost" id="allBtn" type="button">下载全部常用尺寸（单个 PNG）</button>
+          <button class="btn btn-ghost" id="snippetBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 8H7a4 4 0 0 0 0 8h2m6-8h2a4 4 0 0 1 0 8h-2"/><path d="M9 12h6"/></svg>复制 &lt;head&gt; 接入代码
+          </button>
+        </div>
+
+        <p class="fineprint">
+          ICO 内含 6 个 PNG 子图，Windows / 浏览器 / macOS 均可识别；PNG 按上面勾选的尺寸逐个下载。
+          快捷键：<span class="kbd">Ctrl/⌘ + S</span> 导出 ICO，<span class="kbd">R</span> 重置。
+        </p>
+        </div>
+      </details>
+    </aside>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ============================================================
+     1) config & state（全部可序列化，自动存 localStorage）
+     ============================================================ */
+  var STORE_KEY = "kudog_ico_v2";
+  var ICO_SIZES = [16, 32, 48, 64, 128, 256];
+  var ALL_SIZES = [16, 32, 48, 64, 128, 180, 256, 512];
+
+  var defaults = {
+    mode: "text",
+    text: {
+      value: "图", font: "KaiTi", size: 140, bold: true, autoFit: true,
+      color: "#ffffff", line: 1.2, tracking: 0, dx: 0, dy: 0, shadow: false
+    },
+    image: { fit: "contain", opacity: 100, scale: 100, dx: 0, dy: 0, bgOn: false, bgColor: "#0b0f14" },
+    shape: { type: "rounded", radius: 22 },
+    bg: { mode: "gradient", c1: "#57a6ff", c2: "#00e5ff", angle: 135 },
+    guides: true,
+    sizes: [256]
+  };
+
+  var state = clone(defaults);
+  var bitmap = null;      // 已载入的图片（HTMLImageElement）
+  var bitmapInfo = null;  // { name, w, h }
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function merge(base, saved) {
+    // 只合并已知字段，避免旧存档污染
+    Object.keys(base).forEach(function (k) {
+      if (saved && typeof saved[k] === Object(saved[k]) && !Array.isArray(base[k])) base[k] = merge(base[k], saved[k]);
+      else if (saved && saved[k] !== undefined) base[k] = saved[k];
+    });
+    return base;
+  }
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      state = merge(clone(defaults), JSON.parse(raw));
+      if (ALL_SIZES.indexOf(state.text.size) === -1) state.text.size = 150;
+    } catch (e) { /* 忽略损坏存档 */ }
+  }
+  var saveTimer = 0;
+  function saveState() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+    }, 400);
+  }
+
+  /* ============================================================
+     2) dom helpers
+     ============================================================ */
+  function $(id) { return document.getElementById(id); }
+  function on(el, ev, fn, opt) { if (el) el.addEventListener(ev, fn, opt || false); }
+  var toastTimer = 0;
+  function toast(msg, isError) {
+    var t = $("toast");
+    t.textContent = "";
+    var icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    icon.setAttribute("viewBox", "0 0 24 24");
+    icon.setAttribute("fill", "none");
+    icon.setAttribute("stroke", isError ? "#ff7d8a" : "#5fe0a8");
+    icon.setAttribute("stroke-width", "1.8");
+    icon.innerHTML = isError ? '<circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01"/>' : '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 9.5"/>';
+    var span = document.createElement("span");
+    span.textContent = msg;
+    t.appendChild(icon); t.appendChild(span);
+    t.classList.toggle("err", !!isError);
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600);
+  }
+
+  /* ============================================================
+     3) 渲染核心：预览与导出走同一个 draw() —— 所见即所得
+     ============================================================ */
+  var previewCanvas = $("preview");
+  var previewCtx = previewCanvas.getContext("2d");
+
+  function roundRectPath(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function shapePath(ctx, size, shape) {
+    if (shape.type === "circle") {
+      ctx.beginPath();
+      ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+      ctx.closePath();
+    } else if (shape.type === "rounded") {
+      roundRectPath(ctx, 0, 0, size, size, size * shape.radius / 100);
+    } else {
+      ctx.beginPath();
+      ctx.rect(0, 0, size, size);
+    }
+  }
+
+  function paintBackground(ctx, size, s) {
+    if (s.bg.mode === "transparent") return;
+    ctx.save();
+    shapePath(ctx, size, s.shape);
+    if (s.bg.mode === "gradient") {
+      var ang = (s.bg.angle || 135) * Math.PI / 180;
+      var cx = size / 2, half = size / 2;
+      var x1 = cx - Math.cos(ang) * half, y1 = cx - Math.sin(ang) * half;
+      var x2 = cx + Math.cos(ang) * half, y2 = cx + Math.sin(ang) * half;
+      var g = ctx.createLinearGradient(x1, y1, x2, y2);
+      g.addColorStop(0, s.bg.c1);
+      g.addColorStop(1, s.bg.c2);
+      ctx.fillStyle = g;
+    } else {
+      ctx.fillStyle = s.bg.c1;
+    }
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // 把多行文字的排版收敛成一个“缩放到刚好放下”的字号
+  function layoutText(ctx, size, s) {
+    var scale = size / 256;
+    var pad = size * 0.07;
+    var lines = String(s.text.value || " ").split(/\r?\n/);
+    var track = (s.text.tracking || 0) * scale;
+    var fs = s.text.size * scale;
+    var lh = s.text.line;
+
+    function metrics(f) {
+      var weight = s.text.bold ? "700 " : "";
+      ctx.font = weight + f + "px " + s.text.font + ", sans-serif";
+      var maxW = 0;
+      for (var i = 0; i < lines.length; i++) {
+        var w = ctx.measureText(lines[i] || " ").width + track * Math.max(0, (lines[i] || "").length - 1);
+        if (w > maxW) maxW = w;
+      }
+      return { w: maxW, h: (lines.length - 1) * f * lh + f };
+    }
+
+    var m = metrics(fs);
+    if (s.text.autoFit) {
+      var guard = 0;
+      while ((m.w > size - pad * 2 || m.h > size - pad * 2) && fs > 10 && guard++ < 90) {
+        fs -= Math.max(1, fs * 0.035);
+        m = metrics(fs);
+      }
+    }
+    return { fs: fs, lines: lines, width: m.w, height: m.h, track: track, lh: lh };
+  }
+
+  function drawText(ctx, size, s) {
+    var t = layoutText(ctx, size, s);
+    var scale = size / 256;
+    var weight = s.text.bold ? "700 " : "";
+    ctx.save();
+    ctx.font = weight + t.fs + "px " + s.text.font + ", sans-serif";
+    ctx.fillStyle = s.text.color;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    if (s.text.shadow) {
+      ctx.shadowColor = "rgba(0,0,0,.45)";
+      ctx.shadowBlur = 10 * scale;
+      ctx.shadowOffsetY = 3 * scale;
+    }
+    var cx = size / 2 + (s.text.dx || 0) * scale;
+    var cy = size / 2 + (s.text.dy || 0) * scale;
+    var y0 = cy - ((t.lines.length - 1) * t.fs * t.lh) / 2;
+    for (var i = 0; i < t.lines.length; i++) {
+      var line = t.lines[i];
+      if (!line) continue;
+      if (t.track) {
+        drawTrackedLine(ctx, line, cx, y0 + i * t.fs * t.lh, t.track);
+      } else {
+        ctx.fillText(line, cx, y0 + i * t.fs * t.lh);
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawTrackedLine(ctx, line, cx, cy, track) {
+    var chars = Array.from(line);
+    var widths = chars.map(function (ch) { return ctx.measureText(ch).width; });
+    var total = widths.reduce(function (a, b) { return a + b; }, 0) + track * Math.max(0, chars.length - 1);
+    var x = cx - total / 2;
+    for (var i = 0; i < chars.length; i++) {
+      ctx.fillText(chars[i], x + widths[i] / 2, cy);
+      x += widths[i] + track;
+    }
+  }
+
+  function drawImage(ctx, size, s) {
+    if (!bitmap) return false;
+    var scale = size / 256;
+    var opacity = s.image.opacity / 100;
+    var zoom = s.image.scale / 100;
+
+    ctx.save();
+    // 形状以外全部透明；底色画在形状之内
+    shapePath(ctx, size, s.shape);
+    ctx.clip();
+    if (s.image.bgOn) {
+      ctx.fillStyle = s.image.bgColor;
+      ctx.fillRect(0, 0, size, size);
+    }
+    ctx.globalAlpha = opacity;
+
+    var iw = bitmap.naturalWidth || bitmap.width;
+    var ih = bitmap.naturalHeight || bitmap.height;
+    var aspect = iw / ih;
+    var box = size * zoom;
+    var dw, dh;
+    if (s.image.fit === "cover") {
+      if (aspect >= 1) { dh = box; dw = box * aspect; }
+      else { dw = box; dh = box / aspect; }
+    } else {
+      if (aspect >= 1) { dw = box; dh = box / aspect; }
+      else { dh = box; dw = box * aspect; }
+    }
+    var dx = (size - dw) / 2 + (s.image.dx || 0) * scale;
+    var dy = (size - dh) / 2 + (s.image.dy || 0) * scale;
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(bitmap, dx, dy, dw, dh);
+    ctx.restore();
+    return true;
+  }
+
+  function drawTo(ctx, size, s) {
+    ctx.clearRect(0, 0, size, size);
+    paintBackground(ctx, size, s);
+    if (s.mode === "image") drawImage(ctx, size, s);
+    else drawText(ctx, size, s);
+  }
+
+  function renderPreview() {
+    var s = state;
+    previewCtx.setTransform(1, 0, 0, 1, 0, 0);
+    drawTo(previewCtx, previewCanvas.width, s);
+    updateStageBadge();
+  }
+
+  function makeCanvas(size) {
+    var c = document.createElement("canvas");
+    c.width = c.height = size;
+    drawTo(c.getContext("2d"), size, state);
+    return c;
+  }
+
+  /* ============================================================
+     4) UI 同步（state -> 控件）
+     ============================================================ */
+  var els = {};
+  ["txtValue", "txtFont", "txtSize", "txtSizeVal", "txtBold", "txtAutoFit", "txtColor", "txtColorHex",
+   "txtLine", "txtLineVal", "txtTrack", "txtTrackVal", "txtDx", "txtDxVal", "txtDy", "txtDyVal", "txtShadow",
+   "imgFit", "imgOpacity", "imgOpacityVal", "imgScale", "imgScaleVal", "imgBgColor", "imgBgOn",
+   "imgTools", "imgThumb", "imgName", "imgClear", "dropzone", "fileInput",
+   "radius", "radiusVal", "radiusField", "bgColorFields", "bg1", "bg1Hex", "bg2", "bg2Hex", "bg2Field",
+   "tabText", "tabImage", "paneText", "paneImage", "modeHint", "guideBtn", "guides",
+   "sizeRow", "stageBadge", "toast", "resetBtn", "icoBtn", "pngBtn", "copyBtn", "allBtn", "shapeChips", "bgChips"
+  ].forEach(function (id) { els[id] = $(id); });
+
+  function setRangeFill(input) {
+    var min = +input.min || 0, max = +input.max || 100, v = +input.value;
+    var p = ((v - min) / (max - min)) * 100;
+    input.style.setProperty("--fill", p + "%");
+  }
+
+  function syncUI() {
+    var s = state, t = s.text;
+
+    els.txtValue.value = t.value;
+    els.txtFont.value = t.font;
+    els.txtSize.value = t.size;
+    els.txtSizeVal.textContent = t.size;
+    els.txtBold.checked = t.bold;
+    els.txtAutoFit.checked = t.autoFit;
+    els.txtColor.value = t.color;
+    els.txtColorHex.textContent = t.color.toUpperCase();
+    els.txtLine.value = t.line; els.txtLineVal.textContent = t.line.toFixed(2);
+    els.txtTrack.value = t.tracking; els.txtTrackVal.textContent = t.tracking;
+    els.txtDx.value = t.dx; els.txtDxVal.textContent = t.dx;
+    els.txtDy.value = t.dy; els.txtDyVal.textContent = t.dy;
+    els.txtShadow.checked = t.shadow;
+
+    els.imgFit.value = s.image.fit;
+    els.imgOpacity.value = s.image.opacity; els.imgOpacityVal.textContent = s.image.opacity + "%";
+    els.imgScale.value = s.image.scale; els.imgScaleVal.textContent = s.image.scale + "%";
+    els.imgBgColor.value = s.image.bgColor;
+    els.imgBgOn.checked = s.image.bgOn;
+
+    els.radius.value = s.shape.radius; els.radiusVal.textContent = s.shape.radius + "%";
+    els.radiusField.style.display = s.shape.type === "rounded" ? "" : "none";
+    els.bgColorFields.style.display = s.bg.mode === "transparent" ? "none" : "";
+    els.bg2Field.style.display = s.bg.mode === "gradient" ? "" : "none";
+    els.bg1.value = s.bg.c1; els.bg1Hex.textContent = s.bg.c1.toUpperCase();
+    els.bg2.value = s.bg.c2; els.bg2Hex.textContent = s.bg.c2.toUpperCase();
+
+    Array.prototype.forEach.call(els.shapeChips.children, function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.shape === s.shape.type));
+    });
+    Array.prototype.forEach.call(els.bgChips.children, function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.bg === s.bg.mode));
+    });
+    Array.prototype.forEach.call(els.sizeRow.children, function (b) {
+      b.setAttribute("aria-pressed", String(s.sizes.indexOf(+b.dataset.size) > -1));
+    });
+
+    var isText = s.mode === "text";
+    els.tabText.setAttribute("aria-selected", String(isText));
+    els.tabImage.setAttribute("aria-selected", String(!isText));
+    els.paneText.classList.toggle("active", isText);
+    els.paneImage.classList.toggle("active", !isText);
+    els.modeHint.textContent = isText ? "文字已就绪" : (bitmap ? "图片已载入" : "等待图片");
+    els.guideBtn.setAttribute("aria-pressed", String(s.guides));
+    els.guides.classList.toggle("show", s.guides);
+    els.guides.dataset.shape = s.shape.type;
+    els.imgTools.classList.toggle("show", !!(bitmap && !isText));
+
+    [els.txtSize, els.txtLine, els.txtTrack, els.txtDx, els.txtDy, els.imgOpacity, els.imgScale, els.radius].forEach(setRangeFill);
+    renderPreview();
+    saveState();
+  }
+
+  function updateStageBadge() {
+    var sizes = state.sizes.slice();
+    var max = sizes.length ? Math.max.apply(null, sizes) : 256;
+    els.stageBadge.textContent = max + " px" + (sizes.length > 1 ? " · 已选 " + sizes.length : "");
+  }
+
+  /* ============================================================
+     5) 交互
+     ============================================================ */
+  function bindRange(id, apply) {
+    var el = els[id];
+    on(el, "input", function () {
+      apply(+el.value);
+      setRangeFill(el);
+      syncUI();
+    });
+  }
+
+  function setMode(mode) {
+    state.mode = mode;
+    syncUI();
+  }
+
+  on(els.tabText, "click", function () { setMode("text"); });
+  on(els.tabImage, "click", function () { setMode("image"); });
+
+  on(els.txtValue, "input", function () { state.text.value = els.txtValue.value; syncUI(); });
+  on(els.txtFont, "change", function () { state.text.font = els.txtFont.value; syncUI(); });
+  on(els.txtBold, "change", function () { state.text.bold = els.txtBold.checked; syncUI(); });
+  on(els.txtAutoFit, "change", function () { state.text.autoFit = els.txtAutoFit.checked; syncUI(); });
+  on(els.txtColor, "input", function () { state.text.color = els.txtColor.value; syncUI(); });
+  on(els.txtShadow, "change", function () { state.text.shadow = els.txtShadow.checked; syncUI(); });
+
+  bindRange("txtSize", function (v) { state.text.size = v; els.txtSizeVal.textContent = v; });
+  bindRange("txtLine", function (v) { state.text.line = v; els.txtLineVal.textContent = v.toFixed(2); });
+  bindRange("txtTrack", function (v) { state.text.tracking = v; els.txtTrackVal.textContent = v; });
+  bindRange("txtDx", function (v) { state.text.dx = v; els.txtDxVal.textContent = v; });
+  bindRange("txtDy", function (v) { state.text.dy = v; els.txtDyVal.textContent = v; });
+
+  // 快捷色板
+  Array.prototype.forEach.call(document.querySelectorAll("[data-swatch]"), function (btn) {
+    on(btn, "click", function () {
+      state.text.color = btn.dataset.swatch;
+      syncUI();
+    });
+  });
+
+  // 形状 / 背景 / 尺寸
+  on(els.shapeChips, "click", function (e) {
+    var b = e.target.closest("[data-shape]");
+    if (!b) return;
+    state.shape.type = b.dataset.shape;
+    syncUI();
+  });
+  on(els.bgChips, "click", function (e) {
+    var b = e.target.closest("[data-bg]");
+    if (!b) return;
+    state.bg.mode = b.dataset.bg;
+    syncUI();
+  });
+  on(els.sizeRow, "click", function (e) {
+    var b = e.target.closest("[data-size]");
+    if (!b) return;
+    var size = +b.dataset.size;
+    var i = state.sizes.indexOf(size);
+    if (i > -1) {
+      if (state.sizes.length === 1) { toast("至少保留一个导出尺寸", true); return; }
+      state.sizes.splice(i, 1);
+    } else {
+      state.sizes.push(size);
+    }
+    state.sizes.sort(function (a, b2) { return a - b2; });
+    syncUI();
+  });
+  bindRange("radius", function (v) { state.shape.radius = v; els.radiusVal.textContent = v + "%"; });
+  on(els.bg1, "input", function () { state.bg.c1 = els.bg1.value; syncUI(); });
+  on(els.bg2, "input", function () { state.bg.c2 = els.bg2.value; syncUI(); });
+
+  // 图片参数
+  on(els.imgFit, "change", function () { state.image.fit = els.imgFit.value; syncUI(); });
+  on(els.imgBgOn, "change", function () { state.image.bgOn = els.imgBgOn.checked; syncUI(); });
+  on(els.imgBgColor, "input", function () { state.image.bgColor = els.imgBgColor.value; syncUI(); });
+  bindRange("imgOpacity", function (v) { state.image.opacity = v; els.imgOpacityVal.textContent = v + "%"; });
+  bindRange("imgScale", function (v) { state.image.scale = v; els.imgScaleVal.textContent = v + "%"; });
+
+  // 参考线
+  on(els.guideBtn, "click", function () {
+    state.guides = !state.guides;
+    syncUI();
+  });
+
+  /* ============================================================
+     6) 图片载入（点击 / 拖放 / 粘贴）
+     ============================================================ */
+  function loadFile(file) {
+    if (!file) return;
+    if (!/^image\//.test(file.type)) { toast("请选择图片文件", true); return; }
+    if (file.size > 12 * 1024 * 1024) { toast("图片超过 12MB，请先压缩", true); return; }
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function () {
+      bitmap = img;
+      bitmapInfo = { name: file.name || "粘贴的图片", w: img.naturalWidth, h: img.naturalHeight };
+      els.imgThumb.src = url;
+      els.imgName.textContent = bitmapInfo.name + " · " + bitmapInfo.w + "×" + bitmapInfo.h;
+      state.image.dx = 0; state.image.dy = 0; state.image.scale = 100;
+      state.mode = "image";
+      syncUI();
+      toast("图片已载入");
+    };
+    img.onerror = function () { toast("这张图片无法解析", true); URL.revokeObjectURL(url); };
+    img.src = url;
+  }
+
+  on(els.dropzone, "click", function () { els.fileInput.click(); });
+  on(els.dropzone, "keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); els.fileInput.click(); } });
+  on(els.fileInput, "change", function (e) { var f = e.target.files && e.target.files[0]; if (f) loadFile(f); els.fileInput.value = ""; });
+
+  ["dragenter", "dragover"].forEach(function (ev) {
+    on(els.dropzone, ev, function (e) { e.preventDefault(); els.dropzone.classList.add("drag"); });
+  });
+  ["dragleave", "drop"].forEach(function (ev) {
+    on(els.dropzone, ev, function (e) { e.preventDefault(); els.dropzone.classList.remove("drag"); });
+  });
+  on(els.dropzone, "drop", function (e) {
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) loadFile(f);
+  });
+  // 整页拖放 & 粘贴也能接住
+  on(window, "dragover", function (e) { e.preventDefault(); });
+  on(window, "drop", function (e) {
+    if (els.dropzone.contains(e.target)) return;
+    e.preventDefault();
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) loadFile(f);
+  });
+  on(window, "paste", function (e) {
+    var items = e.clipboardData && e.clipboardData.items;
+    if (!items) return;
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].kind === "file" && /^image\//.test(items[i].type)) {
+        loadFile(items[i].getAsFile());
+        break;
+      }
+    }
+  });
+
+  on(els.imgClear, "click", function () {
+    bitmap = null; bitmapInfo = null;
+    els.imgThumb.removeAttribute("src");
+    els.imgName.textContent = "已载入";
+    if (state.mode === "image") state.mode = "text";
+    syncUI();
+    toast("图片已移除");
+  });
+
+  /* ============================================================
+     7) 预览手势：拖动 / 滚轮缩放 / 双击复位
+     ============================================================ */
+  var drag = null;
+  on(previewCanvas, "pointerdown", function (e) {
+    previewCanvas.setPointerCapture(e.pointerId);
+    var rect = previewCanvas.getBoundingClientRect();
+    drag = { x: e.clientX, y: e.clientY, dx: state.mode === "image" ? state.image.dx : state.text.dx,
+             dy: state.mode === "image" ? state.image.dy : state.text.dy,
+             unit: 256 / rect.width };
+    previewCanvas.classList.add("dragging");
+  });
+  on(previewCanvas, "pointermove", function (e) {
+    if (!drag) return;
+    var dx = drag.dx + (e.clientX - drag.x) * drag.unit;
+    var dy = drag.dy + (e.clientY - drag.y) * drag.unit;
+    dx = Math.round(Math.max(-128, Math.min(128, dx)));
+    dy = Math.round(Math.max(-128, Math.min(128, dy)));
+    if (state.mode === "image") { state.image.dx = dx; state.image.dy = dy; }
+    else { state.text.dx = dx; state.text.dy = dy; }
+    syncUI();
+  });
+  function endDrag() { drag = null; previewCanvas.classList.remove("dragging"); }
+  on(previewCanvas, "pointerup", endDrag);
+  on(previewCanvas, "pointercancel", endDrag);
+
+  on(previewCanvas, "wheel", function (e) {
+    if (state.mode !== "image" || !bitmap) return;
+    e.preventDefault();
+    state.image.scale = Math.max(30, Math.min(300, Math.round(state.image.scale - e.deltaY * 0.15)));
+    syncUI();
+  }, { passive: false });
+
+  on(previewCanvas, "dblclick", function () {
+    if (state.mode === "image") { state.image.dx = 0; state.image.dy = 0; state.image.scale = 100; }
+    else { state.text.dx = 0; state.text.dy = 0; }
+    syncUI();
+    toast("已回到居中");
+  });
+
+  /* ============================================================
+     8) 导出：PNG / 多尺寸 ICO / 剪贴板
+     ============================================================ */
+  function downloadBlob(blob, filename) {
+    var a = document.createElement("a");
+    var url = URL.createObjectURL(blob);
+    a.href = url; a.download = filename; a.style.display = "none";
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1200);
+  }
+
+  function canvasToBlob(canvas) {
+    return new Promise(function (resolve) {
+      if (canvas.toBlob) canvas.toBlob(resolve, "image/png");
+      else resolve(dataURLToBlob(canvas.toDataURL("image/png")));
+    });
+  }
+
+  function dataURLToBlob(dataUrl) {
+    var parts = dataUrl.split(",");
+    var mime = parts[0].match(/:(.*?);/)[1];
+    var bin = atob(parts[1]);
+    var arr = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: mime });
+  }
+
+  function ensureExportable() {
+    if (state.mode === "image" && !bitmap) { toast("请先上传一张图片", true); return false; }
+    var txt = (state.text.value || "").trim();
+    if (state.mode === "text" && !txt) { toast("请先填写文字内容", true); return false; }
+    return true;
+  }
+
+  /* 多尺寸 ICO：每条目录项使用 PNG 压缩数据，符合 Windows Vista+ 规范 */
+  function buildIco(entries) {
+    var count = entries.length;
+    var header = new Uint8Array([0, 0, 1, 0, count & 0xFF, (count >> 8) & 0xFF]);
+    var dirSize = 16 * count;
+    var offset = 6 + dirSize;
+    var dir = new Uint8Array(dirSize);
+    var blobs = entries.map(function (e) { return e.bytes; });
+    for (var i = 0; i < count; i++) {
+      var size = entries[i].size;
+      var b = blobs[i];
+      var p = i * 16;
+      dir[p] = size >= 256 ? 0 : size;       // 256 记作 0
+      dir[p + 1] = size >= 256 ? 0 : size;
+      dir[p + 2] = 0; dir[p + 3] = 0;
+      dir[p + 4] = 1; dir[p + 5] = 0;        // planes
+      dir[p + 6] = 32; dir[p + 7] = 0;       // bpp
+      dir[p + 8] = b.length & 0xFF;
+      dir[p + 9] = (b.length >> 8) & 0xFF;
+      dir[p + 10] = (b.length >> 16) & 0xFF;
+      dir[p + 11] = (b.length >> 24) & 0xFF;
+      dir[p + 12] = offset & 0xFF;
+      dir[p + 13] = (offset >> 8) & 0xFF;
+      dir[p + 14] = (offset >> 16) & 0xFF;
+      dir[p + 15] = (offset >> 24) & 0xFF;
+      offset += b.length;
+    }
+    var total = 6 + dirSize + blobs.reduce(function (a, b) { return a + b.length; }, 0);
+    var out = new Uint8Array(total);
+    out.set(header, 0);
+    out.set(dir, 6);
+    var cursor = 6 + dirSize;
+    for (var j = 0; j < count; j++) { out.set(blobs[j], cursor); cursor += blobs[j].length; }
+    return new Blob([out], { type: "image/x-icon" });
+  }
+
+  function exportIco() {
+    if (!ensureExportable()) return;
+    var jobs = ICO_SIZES.map(function (size) {
+      return canvasToBlob(makeCanvas(size)).then(function (blob) {
+        return blob.arrayBuffer().then(function (buf) { return { size: size, bytes: new Uint8Array(buf) }; });
+      });
+    });
+    Promise.all(jobs).then(function (entries) {
+      downloadBlob(buildIco(entries), "favicon.ico");
+      toast("favicon.ico 已导出（16/32/48/64/128/256）");
+    }).catch(function () { toast("ICO 生成失败，请重试", true); });
+  }
+
+  function exportPng() {
+    if (!ensureExportable()) return;
+    var sizes = state.sizes.slice();
+    sizes.forEach(function (size, i) {
+      setTimeout(function () {
+        canvasToBlob(makeCanvas(size)).then(function (blob) {
+          downloadBlob(blob, "icon-" + size + ".png");
+        });
+      }, i * 260);
+    });
+    toast("正在导出 " + sizes.length + " 个 PNG");
+  }
+
+  function exportAll() {
+    if (!ensureExportable()) return;
+    ALL_SIZES.forEach(function (size, i) {
+      setTimeout(function () {
+        canvasToBlob(makeCanvas(size)).then(function (blob) {
+          downloadBlob(blob, "icon-" + size + ".png");
+        });
+      }, i * 260);
+    });
+    toast("正在导出全部 " + ALL_SIZES.length + " 个尺寸");
+  }
+
+  function copyPng() {
+    if (!ensureExportable()) return;
+    var canvas = makeCanvas(256);
+    if (!navigator.clipboard || !window.ClipboardItem) {
+      toast("当前浏览器不支持剪贴板，已改为下载", true);
+      canvasToBlob(canvas).then(function (b) { downloadBlob(b, "icon-256.png"); });
+      return;
+    }
+    canvasToBlob(canvas).then(function (blob) {
+      navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]).then(function () {
+        toast("256×256 PNG 已复制到剪贴板");
+      }).catch(function () { toast("复制失败，请用「下载 PNG」", true); });
+    });
+  }
+
+  on(els.icoBtn, "click", exportIco);
+  on(els.pngBtn, "click", exportPng);
+  on(els.allBtn, "click", exportAll);
+  on(els.copyBtn, "click", copyPng);
+
+  function copySnippet() {
+    var text = '<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast("接入代码已复制"); })
+        .catch(function () { toast("复制失败，请手动选择", true); });
+    } else {
+      toast("浏览器不支持剪贴板", true);
+    }
+  }
+  on(document.getElementById("snippetBtn"), "click", copySnippet);
+
+  /* ============================================================
+     9) 重置 / 键盘
+     ============================================================ */
+  on(els.resetBtn, "click", function () {
+    var keepMode = state.mode;
+    state = merge(clone(defaults), {});
+    if (keepMode === "image" && bitmap) state.mode = "image";
+    syncUI();
+    toast("已恢复默认设置");
+  });
+
+  on(document, "keydown", function (e) {
+    var tag = (e.target.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea" || tag === "select") return;
+    if ((e.key === "r" || e.key === "R") && !e.metaKey && !e.ctrlKey) { els.resetBtn.click(); }
+    if ((e.metaKey || e.ctrlKey) && (e.key === "s" || e.key === "S")) { e.preventDefault(); exportIco(); }
+  });
+
+  /* ============================================================
+     10) boot
+     ============================================================ */
+  loadState();
+
+  // 移动端默认收起导出面板，避免粘性预览过高遮挡编辑区
+  var exportBox = document.getElementById("exportBox");
+  if (exportBox && window.matchMedia("(max-width: 980px)").matches) exportBox.removeAttribute("open");
+  syncUI();
+  renderPreview();
+  if (state.mode === "image" && !bitmap) state.mode = "text";
+  syncUI();
+
+  // 页面切回可见时重绘，避免字体延迟加载造成的一帧偏差
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) renderPreview();
+  });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(renderPreview);
+  }
+})();
+</script>
 </body>
 </html>
